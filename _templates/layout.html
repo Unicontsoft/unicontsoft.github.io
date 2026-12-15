@@ -1,0 +1,10 @@
+{#- The theme's page with the site's header and footer -#}
+{% extends "!layout.html" %}
+
+{% block docs_navbar %}
+  {%- include "site-header.html" %}
+{% endblock docs_navbar %}
+
+{%- block footer %}
+  {%- include "site-footer.html" %}
+{%- endblock footer %}

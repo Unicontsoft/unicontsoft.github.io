@@ -32,7 +32,13 @@ html_title = "Unicontsoft Dreem"
 html_last_updated_fmt = ""
 
 html_static_path = ['_static']
-html_css_files = ["tweaks.css"]
+html_css_files = ["tweaks.css", "site/site.css"]
+html_js_files = ["site/site.js"]
+
+# Address of the site, for the header and footer links
+html_context = {
+    "site_url": "https://www.unicontsoft.com/",
+}
 
 html_theme_options = {
     "path_to_docs": ".",
@@ -51,6 +57,8 @@ html_theme_options = {
     "show_toc_level": 2,
     "collapse_navigation": False,
     "show_navbar_depth": 1,
+    # no theme footer (the site's footer is used)
+    "footer_content_items": [],
     # "announcement": '<div class="bd-header-announcement__content">Test</div>',
     "icon_links": [
         {
