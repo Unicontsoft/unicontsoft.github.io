@@ -3,3 +3,92 @@
     margin:-1rem;
     position:fixed;
 }
+
+/* Links: the site's colors (light mode only) */
+html[data-theme="light"] {
+    --pst-color-link: #1F4E9A;
+    --pst-color-link-hover: #0F6CBD;
+}
+
+a.headerlink { color: var(--pst-color-link); }
+
+/* No underlines */
+.bd-container a, .bd-container a:hover, .bd-container a:visited:hover,
+.prev-next-area a p.prev-next-title, .prev-next-area a:hover p.prev-next-title:hover,
+nav.bd-links li > a:hover, .toc-entry a.nav-link:hover, .nav-link:hover,
+ul.bd-breadcrumbs li.breadcrumb-item a:hover { text-decoration: none; }
+
+.bd-container a { transition: color 0.15s ease; }
+
+/* Menu button only on phones (where the left menu is hidden) */
+@media (min-width: 960px) {
+    .bd-header-article label.primary-toggle { display: none; }
+}
+
+/* Top menu */
+.theme-switch-button span:hover { box-shadow: none }
+.search-button:hover { box-shadow: none }
+.navbar-icon-links li.nav-item a.nav-link:hover { box-shadow: none }
+
+/* Picture over the page (docs.js) */
+.img-box { border: 0; padding: 0; background: transparent; max-width: 95vw; max-height: 95vh; overflow: visible; }
+.img-box::backdrop { background: rgba(14, 35, 71, 0.75); }
+.img-box img { display: block; max-width: 95vw; max-height: 90vh; border-radius: 8px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4); background: #FFFFFF; }
+.img-box-x {
+    position: fixed; top: 16px; right: 16px; width: 40px; height: 40px;
+    border: 0; border-radius: 50%; background: #FFFFFF; color: #13305F;
+    font-size: 24px; line-height: 1; cursor: pointer; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+.img-box-x:hover { background: #E6EEFA; }
+.bd-article a:has(> img) { cursor: zoom-in; }
+
+/* Menus: a long title on two lines stays one item (tight lines, more space between items) */
+nav.bd-links li > a { line-height: 1.2; padding-top: 0.4rem; padding-bottom: 0.4rem; }
+.toc-entry a.nav-link { line-height: 1.2; padding-top: 0.3rem; padding-bottom: 0.3rem; }
+
+/* Left menu: sections slide open and closed */
+.bd-sidebar-primary .navbar-nav .toctree-checkbox ~ ul {
+    display: block; height: 0; overflow: hidden; visibility: hidden;
+    interpolate-size: allow-keywords;
+    transition: height 0.25s ease, visibility 0s 0.25s;
+}
+.bd-sidebar-primary .navbar-nav .toctree-checkbox:checked ~ ul {
+    height: auto; visibility: visible;
+    transition: height 0.25s ease, visibility 0s;
+}
+.bd-sidebar-primary .navbar-nav .toctree-checkbox ~ label i { transition: transform 0.25s ease; }
+
+/* Thin scrollbars in the side menus */
+.bd-sidebar-primary, .bd-sidebar-secondary {
+    scrollbar-width: thin;
+    scrollbar-color: var(--pst-color-border) transparent;
+}
+
+/* Left menu: like the site's tabs */
+html { --menu-current-bg: #E6EEFA; --menu-hover-bg: #F2F6FC; }
+html[data-theme="dark"] {
+    --menu-current-bg: color-mix(in srgb, var(--pst-color-primary) 18%, transparent);
+    --menu-hover-bg: var(--pst-color-surface);
+}
+nav.bd-links li > a {
+    border-radius: 8px;
+    transition: color 0.15s ease, background-color 0.15s ease, padding-left 0.15s ease;
+}
+nav.bd-links .current > a { box-shadow: none; color: var(--pst-color-link); }
+nav.bd-links li > a.current[href="#"] { background-color: var(--menu-current-bg); }   /* current page */
+nav.bd-links li > a:hover { background-color: var(--menu-hover-bg); color: var(--pst-color-link); padding-left: 0.9rem; }
+nav.bd-links li > a.current[href="#"]:hover { background-color: var(--menu-current-bg); }
+.bd-sidebar-primary label.toctree-toggle { border-radius: 8px; }
+.bd-sidebar-primary label.toctree-toggle:hover { background: var(--menu-hover-bg); }
+
+/* Right menu (on this page): like the left one */
+.toc-entry a.nav-link {
+    border-radius: 8px;
+    padding-right: 0.65rem;
+    transition: color 0.15s ease, background-color 0.15s ease, padding-left 0.15s ease;
+}
+.toc-entry a.nav-link.active { box-shadow: none; color: var(--pst-color-link); }
+li.toc-entry:not(:has(li a.active)) > a.nav-link.active { background-color: var(--menu-current-bg); }   /* current section */
+.toc-entry a.nav-link:hover { background-color: var(--menu-hover-bg); color: var(--pst-color-link); padding-left: 1.25rem; }
+li.toc-entry:not(:has(li a.active)) > a.nav-link.active:hover { background-color: var(--menu-current-bg); }
+.bd-sidebar-secondary .onthispage { gap: .5rem; }

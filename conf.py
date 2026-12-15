@@ -27,13 +27,15 @@ language = 'bg'
 html_theme = 'sphinx_book_theme'
 # html_logo = "_static/logo-wide.svg"
 html_title = "Unicontsoft Dreem"
+# Left menu without the title (the site's header has the logo)
+html_sidebars = {"**": ["sbt-sidebar-nav.html"]}
 # html_copy_source = True
-# html_favicon = "_static/logo-square.svg"
+html_favicon = "_static/favicon.ico"
 html_last_updated_fmt = ""
 
 html_static_path = ['_static']
 html_css_files = ["tweaks.css", "site/site.css"]
-html_js_files = ["site/site.js"]
+html_js_files = ["site/site.js", "docs.js"]
 
 # Address of the site, for the header and footer links
 html_context = {
@@ -44,11 +46,12 @@ html_theme_options = {
     "path_to_docs": ".",
     "repository_url": "https://github.com/Unicontsoft/unicontsoft.github.io",
     "repository_branch": "master",
-    "use_repository_button": True,
+    "use_repository_button": False,
     "navigation_with_keys" : True,
     # "home_page_in_toc": True,
     # "use_edit_page_button": True,
-    "use_source_button": True,
+    "use_source_button": False,
+    "use_fullscreen_button": False,
     # "use_issues_button": True,
     # "use_repository_button": True,
     "use_download_button": False,
@@ -60,14 +63,6 @@ html_theme_options = {
     # no theme footer (the site's footer is used)
     "footer_content_items": [],
     # "announcement": '<div class="bd-header-announcement__content">Test</div>',
-    "icon_links": [
-        {
-            "name": "manual-pdf",
-            "url": "https://raw.githubusercontent.com/Unicontsoft/unicontsoft.github.io/pdfs/manual.pdf",
-            "icon": "fa-solid fa-file-pdf",
-            "type": "fontawesome",
-        }
-    ],
     "external_links": [
       {"name": "link-one-name", "url": "https://<link-one>"},
       {"name": "link-two-name", "url": "https://<link-two>"}
@@ -144,7 +139,20 @@ def _list_hidden_files(app, docname, source):
         html = '<p>Няма качени файлове.</p>'
     source[0] = source[0].replace(HIDDEN_FILES_MARKER, html)
 
+# PDF manual: a button at the top right of every page
+
+MANUAL_PDF_URL = "https://raw.githubusercontent.com/Unicontsoft/unicontsoft.github.io/pdfs/manual.pdf"
+
+def _add_pdf_button(app, pagename, templatename, context, doctree):
+    buttons = context.get("header_buttons")
+    if buttons is None:
+        return
+    pdf = {"type": "link", "url": MANUAL_PDF_URL, "tooltip": "Ръководство в PDF",
+           "icon": "fas fa-file-pdf", "label": "manual-pdf-button"}
+    buttons.append(pdf)
+
 def setup(app):
+    app.connect('html-page-context', _add_pdf_button, priority=502)
     app.connect('source-read', _list_hidden_files)
     app.connect('doctree-read', _hide_docs)
     app.connect('build-finished', _copy_hidden_files)

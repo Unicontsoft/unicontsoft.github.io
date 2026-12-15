@@ -47,7 +47,18 @@ html.page-locked body { position: fixed; left: 0; right: 0; top: var(--lock-top,
 .site-header details.slide > summary + * { overflow: hidden; transition: height 0.3s ease-in-out; }
 
 /* Header */
-.site-header { position: relative; z-index: 1090; background: #FFFFFF; border-bottom: 1px solid #E4E8F0; font-family: var(--font); font-size: 16px; color: var(--text); text-align: left; line-height: 1.5; }
+/* Sticky header: the theme's sticky bars go below it */
+html { --site-header-h: 73px; scroll-padding-top: calc(var(--site-header-h) + 4rem); }
+@media (max-width: 1100px) { html { --site-header-h: 65px; } }
+.bd-header-article { top: var(--site-header-h); }
+@media (min-width: 960px) {
+    .bd-sidebar-primary { top: var(--site-header-h); max-height: calc(100vh - var(--site-header-h)); }
+}
+@media (min-width: 1200px) {
+    .bd-sidebar-secondary { top: var(--site-header-h); max-height: calc(100vh - var(--site-header-h)); }
+}
+
+.site-header { position: sticky; top: 0; z-index: 1040; background: #FFFFFF; border-bottom: 1px solid #E4E8F0; font-family: var(--font); font-size: 16px; color: var(--text); text-align: left; line-height: 1.5; }
 .site-header a, .site-header a:hover { text-decoration: none; }
 .site-header .site-bar { max-width: 1200px; margin: 0 auto; padding: 0 32px; height: 72px; box-sizing: border-box; display: flex; align-items: center; gap: 28px; }
 .site-header .site-logo { display: flex; align-items: center; flex-shrink: 0; }
