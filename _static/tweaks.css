@@ -46,6 +46,17 @@ ul.bd-breadcrumbs li.breadcrumb-item a:hover { text-decoration: none; }
 nav.bd-links li > a { line-height: 1.2; padding-top: 0.4rem; padding-bottom: 0.4rem; }
 .toc-entry a.nav-link { line-height: 1.2; padding-top: 0.3rem; padding-bottom: 0.3rem; }
 
+/* Left menu: group titles as labels with a line */
+nav.bd-links p.caption {
+    display: flex; align-items: center; gap: 0.6rem;
+    margin: 1.75rem 0 0.5rem; padding-left: 0.65rem;
+    font-family: "Raleway", var(--pst-font-family-base);
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--pst-color-link);
+}
+nav.bd-links p.caption::after { content: ""; flex: 1; height: 1px; background: var(--pst-color-border); }
+nav.bd-links > p.caption:first-child, nav.bd-links .bd-toc-item > p.caption:first-child { margin-top: 0.25rem; }
+
 /* Left menu: sections slide open and closed */
 .bd-sidebar-primary .navbar-nav .toctree-checkbox ~ ul {
     display: block; height: 0; overflow: hidden; visibility: hidden;
