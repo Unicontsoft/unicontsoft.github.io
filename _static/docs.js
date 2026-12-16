@@ -108,21 +108,17 @@ document.addEventListener("DOMContentLoaded", function () {
         p.insertBefore(box, p.firstChild);
     });
 
-    // bar over the page: group › section › page
+    // bar over the page: group › page
     var start = document.querySelector(".bd-header-article .header-article-items__start");
     var cur = document.querySelector("nav.bd-links a.current[href='#']");
-    var chain = [], li = cur && cur.closest("li");
-    while (li) { var a = li.querySelector(":scope > a"); if (a) chain.unshift(a); li = li.parentElement.closest("li"); }
-    if (start && chain.length) {
+    var top = cur && cur.closest("li.toctree-l1");
+    if (start && top) {
         var crumbs = el("div", "crumbs header-article-item");
-        var item = cur.closest(".bd-toc-item"), cap = item && item.querySelector("p.caption");
-        if (cap) crumbs.appendChild(el("span", "", cap.textContent.trim()));
-        chain.forEach(function (a, i) {
-            if (crumbs.firstChild) crumbs.appendChild(icon("fa-chevron-right"));
-            var last = i === chain.length - 1, c = el(last ? "span" : "a", last ? "here" : "", a.textContent.trim());
-            if (!last) c.href = a.getAttribute("href");
-            crumbs.appendChild(c);
-        });
+        var cap = top.parentElement.previousElementSibling;   // the group title of this page
+        if (cap && cap.matches("p.caption")) crumbs.append(el("span", "", cap.textContent.trim()), icon("fa-chevron-right"));
+        var here = el("span", "here", cur.textContent.trim());
+        here.title = here.textContent;
+        crumbs.appendChild(here);
         start.appendChild(crumbs);
     }
 

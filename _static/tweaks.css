@@ -160,7 +160,13 @@ nav.bd-links li > a:hover { background: #EAF0F8; }
 .crumbs a { color: #5A6477; }
 .crumbs a:hover { color: #1F4E9A; }
 .crumbs .here { color: #13305F; font-weight: 600; }
-.crumbs i { font-size: 9px; }
+.crumbs i { font-size: 9px; flex-shrink: 0; }
+/* a long page title ends in "…" and never runs under the buttons on the right */
+.bd-header-article .header-article-items__start { flex: 1 1 auto; min-width: 0; }
+.bd-header-article .header-article-items__end { flex-shrink: 0; }
+.crumbs { min-width: 0; }
+.crumbs > span { flex: 0 0 auto; }
+.crumbs > .here { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .bd-header-article { border-bottom: 1px solid #EEF1F6; }
 
 /* Right menu: label like the left one */
