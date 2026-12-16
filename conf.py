@@ -44,6 +44,7 @@ html_context = {
 }
 
 html_theme_options = {
+    "show_prev_next": False,   # no Previous / Next links under the page
     "path_to_docs": ".",
     "repository_url": "https://github.com/Unicontsoft/unicontsoft.github.io",
     "repository_branch": "master",
