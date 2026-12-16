@@ -216,7 +216,7 @@ html[data-theme="dark"] .bd-sidebar-secondary .onthispage { color: var(--pst-col
 }
 .bd-article blockquote::before {
     content: "\f05a"; font: var(--fa-font-solid); font-size: 18px; color: #1F4E9A;
-    position: absolute; left: 1.2rem; top: 1.1rem; width: auto; height: auto; z-index: 1;
+    position: absolute; left: 1.2rem; top: 1rem; width: auto; height: auto; z-index: 1; line-height: 1.65rem;   /* centred on the first line */
 }
 .bd-article blockquote p { margin: 0; }
 
