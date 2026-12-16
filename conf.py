@@ -58,6 +58,7 @@ html_theme_options = {
     "use_sidenotes": True,
     "toc_title": "На страницата",
     "show_toc_level": 2,
+    "secondary_sidebar_items": [],   # no "На страницата" column: more room for the text
     "collapse_navigation": False,
     "show_navbar_depth": 1,
     # no theme footer (the site's footer is used)

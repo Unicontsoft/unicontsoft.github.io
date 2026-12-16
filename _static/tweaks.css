@@ -113,13 +113,11 @@ li.toc-entry:not(:has(li a.active)) > a.nav-link.active:hover { background-color
 .bd-sidebar-secondary .onthispage { gap: .5rem; }
 
 /* ==== Page look: frame, sidebar, content ==== */
-/* Page: light grey around, white content */
-.bd-container { background: #F6F8FB; }
-.bd-main { background: #FFFFFF; border-left: 1px solid #E4E8F0; }
-.bd-sidebar-primary { background: #F6F8FB; border-right: 0; padding: 1.25rem 1rem 1rem 1.25rem; }
-@media (min-width: 960px) { .bd-sidebar-primary { flex-basis: max(20%, 320px); width: auto; } }   /* wide enough for the group titles on one line */
-html[data-theme="dark"] .bd-container, html[data-theme="dark"] .bd-sidebar-primary { background: var(--pst-color-on-background); }
-html[data-theme="dark"] .bd-main { background: var(--pst-color-background); border-color: var(--pst-color-border-muted); }
+/* Page: as wide as the site's header (1200px, 32px at the sides) */
+.bd-container__inner.bd-page-width { max-width: 1200px; padding: 0 32px 0 12px; }
+@media (max-width: 1100px) { .bd-container__inner.bd-page-width { padding: 0 20px 0 0; } }
+.bd-sidebar-primary { border-right: 1px solid var(--pst-color-border-muted); padding: 1.25rem 1rem 1rem 1.25rem; }
+@media (min-width: 960px) { .bd-sidebar-primary { flex-basis: 320px; width: auto; } }   /* wide enough for the group titles on one line */
 
 /* Search field at the top of the menu */
 .side-search { display: flex; align-items: center; gap: 10px; width: 100%; margin: 0 0 1rem; padding: 9px 12px;
@@ -155,9 +153,8 @@ nav.bd-links strong { font-weight: inherit; }
 nav.bd-links .toctree-l1 > a { font-weight: 500; color: #2E3A4F; }
 nav.bd-links .toctree-l2 > a, nav.bd-links .toctree-l3 > a { color: #5A6477; font-size: 0.95em; }
 nav.bd-links .toctree-l1 > ul { margin-left: 0.85rem; border-left: 1px solid #E1E6EF; padding-left: 0.35rem; }
-/* current page: a white card */
-nav.bd-links li > a.current[href="#"] { background: #FFFFFF !important; color: #1F4E9A !important; font-weight: 600;
-    box-shadow: 0 2px 8px rgba(22, 44, 88, 0.08); }
+/* current page: a light blue pill */
+nav.bd-links li > a.current[href="#"] { background: var(--menu-current-bg) !important; color: #1F4E9A !important; font-weight: 600; }
 nav.bd-links li > a:hover { background: #EAF0F8; }
 
 /* Bar over the page: where you are */
@@ -187,6 +184,7 @@ html[data-theme="dark"] nav.bd-links .toctree-l1 > a { color: var(--pst-color-te
 html[data-theme="dark"] nav.bd-links .toctree-l2 > a { color: var(--pst-color-text-muted); }
 html[data-theme="dark"] .crumbs a { color: #A9B4C6; }
 html[data-theme="dark"] .crumbs .here { color: #E4E9F2; }
+html[data-theme="dark"] .bd-sidebar-secondary .onthispage { color: var(--pst-color-text-base); }
 
 /* 1. Section label above the title (as the site's "Помощ" chip) */
 .page-kicker { display: inline-block; margin-bottom: 0.75rem; padding: 4px 12px; border-radius: 999px;
@@ -208,7 +206,7 @@ html[data-theme="dark"] .crumbs .here { color: #E4E9F2; }
 .bd-article blockquote p { margin: 0; }
 
 /* 4. Menu paths (Номенклатури » Продукти и материали): chips */
-.ui-path { white-space: nowrap; }
+.ui-path strong { white-space: nowrap; }   /* chips stay whole, a long path wraps between them */
 .ui-path strong, .ui-chip { display: inline-block; padding: 1px 9px; margin: 0 1px; border-radius: 6px;
     background: #E6EEFA; color: #1F4E9A; font-weight: 600; font-size: 0.92em; }
 .ui-path .sep { color: #8A97AD; margin: 0 3px; }
