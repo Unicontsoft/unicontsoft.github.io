@@ -121,6 +121,10 @@ li.toc-entry:not(:has(li a.active)) > a.nav-link.active:hover { background-color
 .bd-container { background: #F6F8FB; }
 .bd-article-container { background: #FFFFFF; border-left: 1px solid #E4E8F0; border-right: 1px solid #E4E8F0; }
 .bd-sidebar-primary { background: transparent; border-right: 0; padding: 1.25rem 1rem 1rem 1.25rem; }
+@media (max-width: 959.98px) {   /* phones: the menu slides over the page, so it needs its own background */
+    .bd-sidebar-primary { background: #F6F8FB; }
+    html[data-theme="dark"] .bd-sidebar-primary { background: var(--pst-color-on-background); }
+}
 html[data-theme="dark"] .bd-container { background: var(--pst-color-on-background); }
 html[data-theme="dark"] .bd-article-container { background: var(--pst-color-background); border-color: var(--pst-color-border-muted); }
 @media (min-width: 960px) { .bd-sidebar-primary { flex-basis: 320px; width: auto; } }   /* wide enough for the group titles on one line */

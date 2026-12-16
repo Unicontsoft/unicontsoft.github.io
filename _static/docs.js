@@ -8,6 +8,15 @@ window.addEventListener("keydown", function (e) {
 }, true);
 
 document.addEventListener("DOMContentLoaded", function () {
+    // the theme's tooltips in Bulgarian (also after Bootstrap has moved the title to data-bs-original-title)
+    var tips = { "Toggle primary sidebar": "Меню", "light/dark": "Светла / тъмна тема", "Permalink to this heading": "Линк към този раздел" };
+    document.querySelectorAll("[title], [data-bs-original-title], [aria-label]").forEach(function (e) {
+        ["title", "data-bs-original-title", "aria-label"].forEach(function (k) {
+            var v = e.getAttribute(k);
+            if (v && tips[v]) e.setAttribute(k, tips[v]);
+        });
+    });
+
     // no "Нагоре" link at the top of a page
     var first = document.querySelector(".bd-article > p:first-child");
     if (first && first.textContent.trim() === "Нагоре") first.remove();
