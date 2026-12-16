@@ -8,7 +8,8 @@
             <button type="button" class="site-tab" aria-expanded="false" aria-controls="panel-help">Помощ <span class="caret" aria-hidden="true"></span></button>
             <a class="site-tab" href="{{ site_url }}contacts">Контакти</a>
         </nav>
-        <a class="site-cta" href="{{ site_url }}download">Изтеглете безплатно</a>
+        <div class="site-theme">{% include "theme-switcher.html" %}</div>
+        <a class="site-cta" href="{{ manual_pdf_url }}" download>Ръководство Dreem ERP (PDF)</a>
         <button type="button" class="burger" aria-label="Меню" aria-expanded="false" aria-controls="mobile"><span></span><span></span><span></span></button>
     </div>
     <!-- desktop panels -->
@@ -307,7 +308,7 @@
         </details>
         <a class="acc-link" href="{{ site_url }}contacts">Контакти</a>
         <div class="mobile-btns">
-            <a class="site-cta" href="{{ site_url }}download">Изтеглете безплатно</a>
+            <a class="site-cta" href="{{ manual_pdf_url }}" download>Ръководство (PDF)</a>
             <a class="mphone" href="tel:+35929523595">02 952 35 95</a>
         </div>
     </div>

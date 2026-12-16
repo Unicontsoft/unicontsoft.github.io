@@ -1,10 +1,10 @@
 {#- The theme's page with the site's header and footer -#}
 {% extends "!layout.html" %}
 
-{#- No search button (the menu has its own field) and no "На страницата" button on phones (that column is off) -#}
+{#- No search button (the menu has its own field), no "На страницата" button (that column is off), the theme button is in the header -#}
 {%- block extrahead %}
   {{- super() }}
-  <style>.article-header-buttons .search-button, .article-header-buttons .secondary-toggle { display: none; }</style>
+  <style>.article-header-buttons .search-button, .article-header-buttons .secondary-toggle, .article-header-buttons .theme-switch-button { display: none; }</style>
 {%- endblock extrahead %}
 
 {% block docs_navbar %}

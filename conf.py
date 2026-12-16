@@ -37,9 +37,10 @@ html_static_path = ['_static']
 html_css_files = ["tweaks.css", "site/site.css"]
 html_js_files = ["site/site.js", "docs.js"]
 
-# Address of the site, for the header and footer links
+# Address of the site and the PDF manual, for the header and footer links
 html_context = {
     "site_url": "https://www.unicontsoft.com/",
+    "manual_pdf_url": "https://raw.githubusercontent.com/Unicontsoft/unicontsoft.github.io/pdfs/manual.pdf",
 }
 
 html_theme_options = {
@@ -140,20 +141,7 @@ def _list_hidden_files(app, docname, source):
         html = '<p>Няма качени файлове.</p>'
     source[0] = source[0].replace(HIDDEN_FILES_MARKER, html)
 
-# PDF manual: a button at the top right of every page
-
-MANUAL_PDF_URL = "https://raw.githubusercontent.com/Unicontsoft/unicontsoft.github.io/pdfs/manual.pdf"
-
-def _add_pdf_button(app, pagename, templatename, context, doctree):
-    buttons = context.get("header_buttons")
-    if buttons is None:
-        return
-    pdf = {"type": "link", "url": MANUAL_PDF_URL, "tooltip": "Ръководство в PDF",
-           "icon": "fa-solid fa-arrow-down", "text": "PDF", "label": "manual-pdf-button"}
-    buttons.append(pdf)
-
 def setup(app):
-    app.connect('html-page-context', _add_pdf_button, priority=502)
     app.connect('source-read', _list_hidden_files)
     app.connect('doctree-read', _hide_docs)
     app.connect('build-finished', _copy_hidden_files)
