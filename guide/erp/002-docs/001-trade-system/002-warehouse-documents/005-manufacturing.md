@@ -205,6 +205,6 @@
 ## **Свързани статии**
 
 [Продукти и материали](../../../001-ref/001-nomenclatures/004-items.md)  
-[Типове документи](../../../001-ref/001-nomenclatures/014-doc-types.md)  
+[Типове документи](../../../001-ref/001-nomenclatures/015-doc-types.md)  
 [Автоматичен осчетоводител](../../../001-ref/002-accounting/003-acc-wizard.md)  
 [Производство с полуфабрикати](../../../005-how-to/017-manufacturing.md)  
