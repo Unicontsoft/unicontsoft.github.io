@@ -77,6 +77,11 @@ nav.bd-links > p.caption:first-child, nav.bd-links .bd-toc-item > p.caption:firs
     scrollbar-width: thin;
     scrollbar-color: var(--pst-color-border) transparent;
 }
+/* scrolling a side menu never scrolls the page */
+.bd-sidebar-primary, .bd-sidebar-secondary { overscroll-behavior: contain; }
+/* on phones the page behind an open menu stays still */
+@media (max-width: 959.98px) { html:has(#__primary:checked) { overflow: hidden; } }
+@media (max-width: 1199.98px) { html:has(#__secondary:checked) { overflow: hidden; } }
 
 /* Left menu: like the site's tabs */
 html { --menu-current-bg: #E6EEFA; --menu-hover-bg: #F2F6FC; }
