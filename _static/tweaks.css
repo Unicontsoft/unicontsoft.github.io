@@ -116,7 +116,7 @@ li.toc-entry:not(:has(li a.active)) > a.nav-link.active:hover { background-color
 /* Page: as wide as the site's header (1280px, 32px at the sides) */
 .bd-container__inner.bd-page-width { max-width: 1280px; padding: 0 32px 0 12px; }
 @media (max-width: 1100px) { .bd-container__inner.bd-page-width { padding: 0 20px 0 0; } }
-@media (max-width: 959.98px) { .bd-container__inner.bd-page-width { padding: 0; } .bd-container .bd-article-container { border: 0; } }   /* phones: the white page edge to edge */
+@media (max-width: 959.98px) { .bd-container__inner.bd-page-width { padding: 0; } .bd-container .bd-article-container { border: 0; } .bd-article { padding-top: 1.25rem; } }   /* phones: the white page edge to edge, with room under the bar */
 /* light grey-blue around, the article white */
 .bd-container { background: #F6F8FB; }
 .bd-article-container { background: #FFFFFF; border-left: 1px solid #E4E8F0; border-right: 1px solid #E4E8F0; }
