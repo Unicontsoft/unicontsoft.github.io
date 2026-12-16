@@ -113,10 +113,16 @@ li.toc-entry:not(:has(li a.active)) > a.nav-link.active:hover { background-color
 .bd-sidebar-secondary .onthispage { gap: .5rem; }
 
 /* ==== Page look: frame, sidebar, content ==== */
-/* Page: as wide as the site's header (1200px, 32px at the sides) */
-.bd-container__inner.bd-page-width { max-width: 1200px; padding: 0 32px 0 12px; }
+/* Page: as wide as the site's header (1280px, 32px at the sides) */
+.bd-container__inner.bd-page-width { max-width: 1280px; padding: 0 32px 0 12px; }
 @media (max-width: 1100px) { .bd-container__inner.bd-page-width { padding: 0 20px 0 0; } }
-.bd-sidebar-primary { border-right: 1px solid var(--pst-color-border-muted); padding: 1.25rem 1rem 1rem 1.25rem; }
+@media (max-width: 959.98px) { .bd-container__inner.bd-page-width { padding: 0; } .bd-container .bd-article-container { border: 0; } }   /* phones: the white page edge to edge */
+/* light grey-blue around, the article white */
+.bd-container { background: #F6F8FB; }
+.bd-article-container { background: #FFFFFF; border-left: 1px solid #E4E8F0; border-right: 1px solid #E4E8F0; }
+.bd-sidebar-primary { background: transparent; border-right: 0; padding: 1.25rem 1rem 1rem 1.25rem; }
+html[data-theme="dark"] .bd-container { background: var(--pst-color-on-background); }
+html[data-theme="dark"] .bd-article-container { background: var(--pst-color-background); border-color: var(--pst-color-border-muted); }
 @media (min-width: 960px) { .bd-sidebar-primary { flex-basis: 320px; width: auto; } }   /* wide enough for the group titles on one line */
 
 /* Search field at the top of the menu */
@@ -153,8 +159,9 @@ nav.bd-links strong { font-weight: inherit; }
 nav.bd-links .toctree-l1 > a { font-weight: 500; color: #2E3A4F; }
 nav.bd-links .toctree-l2 > a, nav.bd-links .toctree-l3 > a { color: #5A6477; font-size: 0.95em; }
 nav.bd-links .toctree-l1 > ul { margin-left: 0.85rem; border-left: 1px solid #E1E6EF; padding-left: 0.35rem; }
-/* current page: a light blue pill */
-nav.bd-links li > a.current[href="#"] { background: var(--menu-current-bg) !important; color: #1F4E9A !important; font-weight: 600; }
+/* current page: a white card */
+nav.bd-links li > a.current[href="#"] { background: #FFFFFF !important; color: #1F4E9A !important; font-weight: 600;
+    box-shadow: 0 2px 8px rgba(22, 44, 88, 0.08); }
 nav.bd-links li > a:hover { background: #EAF0F8; }
 
 /* Bar over the page: where you are */
