@@ -231,4 +231,21 @@ document.addEventListener("DOMContentLoaded", function () {
     art.querySelectorAll("p + ul").forEach(function (ul) {
         if (/стъпки:?\s*$/.test(ul.previousElementSibling.textContent.trim())) ul.classList.add("steps");
     });
+
+    // the menu gets shorter when the footer shows, instead of being pushed up
+    (function () {
+        var side = document.querySelector(".bd-sidebar-primary"), foot = document.querySelector(".site-footer");
+        if (!side || !foot) return;
+        var wide = window.matchMedia("(min-width: 960px)"), busy = false;
+        function fit() {
+            busy = false;
+            if (!wide.matches) { side.style.maxHeight = ""; return; }
+            var top = parseFloat(getComputedStyle(side).top) || 0;
+            side.style.maxHeight = Math.max(0, Math.min(window.innerHeight, foot.getBoundingClientRect().top) - top) + "px";
+        }
+        function later() { if (!busy) { busy = true; requestAnimationFrame(fit); } }
+        window.addEventListener("scroll", later, { passive: true });
+        window.addEventListener("resize", later);
+        fit();
+    })();
 });
