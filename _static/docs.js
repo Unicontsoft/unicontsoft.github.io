@@ -17,6 +17,19 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
+    // the theme button's tooltip says which mode is on
+    var modes = { light: "Тема: светла", dark: "Тема: тъмна", auto: "Тема: като на устройството" };
+    function modeTip() {
+        var t = modes[document.documentElement.dataset.mode] || modes.auto;
+        document.querySelectorAll(".theme-switch-button").forEach(function (b) {
+            b.setAttribute("title", t);
+            b.setAttribute("data-bs-original-title", t);
+            b.setAttribute("aria-label", t);
+        });
+    }
+    modeTip();
+    new MutationObserver(modeTip).observe(document.documentElement, { attributes: true, attributeFilter: ["data-mode"] });
+
     // no "Нагоре" link at the top of a page
     var first = document.querySelector(".bd-article > p:first-child");
     if (first && first.textContent.trim() === "Нагоре") first.remove();

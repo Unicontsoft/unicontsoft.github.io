@@ -149,7 +149,7 @@ def _add_pdf_button(app, pagename, templatename, context, doctree):
     if buttons is None:
         return
     pdf = {"type": "link", "url": MANUAL_PDF_URL, "tooltip": "Ръководство в PDF",
-           "icon": "fas fa-file-pdf", "label": "manual-pdf-button"}
+           "icon": "fa-solid fa-arrow-down", "text": "PDF", "label": "manual-pdf-button"}
     buttons.append(pdf)
 
 def setup(app):
