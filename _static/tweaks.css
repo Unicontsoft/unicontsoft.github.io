@@ -112,6 +112,7 @@ li.toc-entry:not(:has(li a.active)) > a.nav-link.active:hover { background-color
 .bd-container { background: #F6F8FB; }
 .bd-main { background: #FFFFFF; border-left: 1px solid #E4E8F0; }
 .bd-sidebar-primary { background: #F6F8FB; border-right: 0; padding: 1.25rem 1rem 1rem 1.25rem; }
+@media (min-width: 960px) { .bd-sidebar-primary { flex-basis: max(20%, 320px); width: auto; } }   /* wide enough for the group titles on one line */
 html[data-theme="dark"] .bd-container, html[data-theme="dark"] .bd-sidebar-primary { background: var(--pst-color-on-background); }
 html[data-theme="dark"] .bd-main { background: var(--pst-color-background); border-color: var(--pst-color-border-muted); }
 
