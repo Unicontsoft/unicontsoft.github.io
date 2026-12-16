@@ -125,6 +125,56 @@ document.addEventListener("DOMContentLoaded", function () {
     var art = document.querySelector(".bd-article");
     if (!art) return;
 
+    // "На страницата": a small menu in the bar instead of a column; it shows the section being read
+    (function () {
+        var heads = [].slice.call(art.querySelectorAll("section[id] > h2, section[id] > h3"));
+        var end = document.querySelector(".bd-header-article .header-article-items__end");
+        if (end && heads.length > 1) {
+            var otp = el("div", "otp"), btn = el("button", "otp-btn"), cur = el("span", "otp-cur", "На страницата");
+            btn.type = "button";
+            btn.setAttribute("aria-expanded", "false");
+            btn.append(icon("fa-list-ul"), cur, icon("fa-chevron-down"));
+            var menu = el("div", "otp-menu"), list = el("ul"), items = [];
+            menu.hidden = true;
+            menu.appendChild(el("p", "otp-title", "На страницата"));
+            heads.forEach(function (h) {
+                var c = h.cloneNode(true);
+                c.querySelectorAll(".headerlink").forEach(function (x) { x.remove(); });
+                var li = el("li", h.tagName === "H3" ? "otp-sub" : ""), a = el("a", "", c.textContent.trim());
+                a.href = "#" + h.parentElement.id;
+                li.appendChild(a);
+                list.appendChild(li);
+                items.push({ h: h, a: a });
+            });
+            menu.appendChild(list);
+            otp.append(btn, menu);
+            end.insertBefore(otp, end.firstChild);
+            function show(open) {
+                menu.hidden = !open;
+                btn.setAttribute("aria-expanded", String(open));
+                // phones: across the screen under the bar, so it never runs off the left edge
+                var narrow = open && innerWidth <= 600;
+                menu.style.position = narrow ? "fixed" : "";
+                menu.style.top = narrow ? btn.getBoundingClientRect().bottom + 8 + "px" : "";
+                menu.style.left = menu.style.right = narrow ? "12px" : "";
+                menu.style.width = narrow ? "auto" : "";
+            }
+            btn.addEventListener("click", function () { show(menu.hidden); });
+            menu.addEventListener("click", function (e) { if (e.target.closest("a")) show(false); });
+            document.addEventListener("click", function (e) { if (!otp.contains(e.target)) show(false); });
+            document.addEventListener("keydown", function (e) { if (e.key === "Escape") show(false); });
+            // the section being read: the last heading above the middle of the bar's bottom edge
+            function spy() {
+                var line = document.querySelector(".bd-header-article").getBoundingClientRect().bottom + 80, now = null;
+                items.forEach(function (it) { if (it.h.getBoundingClientRect().top < line) now = it; });
+                items.forEach(function (it) { it.a.classList.toggle("is-on", it === now); });
+                cur.textContent = now ? now.a.textContent : "На страницата";
+            }
+            window.addEventListener("scroll", spy, { passive: true });
+            spy();
+        }
+    })();
+
     // section label above the title, only on subpages
     var h1 = art.querySelector("h1"), sec = document.querySelector("nav.bd-links li.toctree-l1.current > a");
     if (sec && h1 && sec !== cur) h1.parentNode.insertBefore(el("span", "page-kicker", sec.textContent.trim()), h1);
