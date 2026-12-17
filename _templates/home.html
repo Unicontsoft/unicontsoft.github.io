@@ -1,0 +1,103 @@
+{#- Home page: search, guides, first steps, news and blog, help -#} {%- macro guide(icon, name, desc, main, links) %}
+<div class="hm-card">
+    <div class="hm-card-h">
+        <span class="hm-ico"><i class="fa-solid {{ icon }}"></i></span>
+        <div>
+            <h3><a href="{{ pathto(main) }}">{{ name }}</a></h3>
+            <p class="hm-d">{{ desc }}</p>
+        </div>
+    </div>
+    <div class="hm-links">
+        {%- for text, doc in links %}<a class="hm-chip" href="{{ pathto(doc) }}">{{ text }}</a>{% endfor -%}
+    </div>
+    <a class="hm-more" href="{{ pathto(main) }}">Към ръководството<i class="fa-solid fa-arrow-right"></i></a>
+</div>
+{%- endmacro %} {%- macro posts(items) %}
+<ul class="hm-list">
+    {%- for p in items %}
+    <li>
+        <a href="{{ p.url }}">{{ p.title }}</a>{% if p.new %}<span
+            class="hm-new"
+            >НОВО</span
+        >{% endif %}
+    </li>
+    {%- endfor %}
+</ul>
+{%- endmacro %}
+<div class="hm">
+    <section class="hm-hero">
+        <h1>{{ title }}</h1>
+        <p>Как можем да помогнем?</p>
+        <form class="hm-search" action="{{ pathto('search') }}" method="get" role="search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input
+                type="search"
+                name="q"
+                placeholder="Търсене…"
+                aria-label="Търсене"
+                autocomplete="off"
+            />
+            <kbd>Ctrl K</kbd>
+        </form>
+    </section>
+
+    <h2 class="hm-t">Ръководства</h2>
+    <div class="hm-guides">
+        {{ guide("fa-building", "Dreem ERP", "Настройки, документи, справки и добри практики", "guide/erp/001-ref/000-index", [
+            ("Ценови листи", "guide/erp/001-ref/001-nomenclatures/006-price-lists"),
+            ("Кредитни документи", "guide/erp/002-docs/001-trade-system/001-orders-sales-purchase-documents/007-credit-note"),
+            ("Аванси", "guide/erp/002-docs/001-trade-system/001-orders-sales-purchase-documents/008-advances"),
+            ("Прихващания", "guide/erp/002-docs/001-trade-system/003-payments/003-offsets"),
+            ("Инвентаризация", "guide/erp/002-docs/001-trade-system/002-warehouse-documents/004-inventory")]) }}
+        {{ guide("fa-cash-register", "Dreem POS", "Работа в търговския обект", "guide/pos/001-pos-ref/000-index", [
+            ("Нова продажба", "guide/pos/002-pos-docs/002-pos-sales-doc"),
+            ("Фактура", "guide/pos/002-pos-docs/005-pos-invoice"),
+            ("Сторно бележка", "guide/pos/002-pos-docs/006-refund"),
+            ("Клиентска карта", "guide/pos/002-pos-docs/004-cp-sales"),
+            ("Служебно въвеждане", "guide/pos/002-pos-docs/009-cash-in-out")]) }}
+        {{ guide("fa-mobile-screen", "Dreem Mobile", "Работа от телефон и таблет", "guide/mob/001-mob-ref/000-index", [
+            ("Заявки от клиенти", "guide/mob/002-mob-docs/004-sales-orders"),
+            ("Нова продажба", "guide/mob/002-mob-docs/005-create-sales-doc"),
+            ("Връщане", "guide/mob/002-mob-docs/006-returns"),
+            ("Нов маршрут", "guide/mob/002-mob-docs/011-dealer-routes"),
+            ("Сторно операции", "guide/mob/002-mob-docs/009-refund-transactions")]) }}
+        {{ guide("fa-user", "Dreem Personal", "Администриране", "guide/prs/000-index", [
+            ("Инсталиране", "guide/prs/001-installing"),
+            ("Архивиране", "guide/prs/002-db-backup"),
+            ("Възстановяване", "guide/prs/003-backup-restore"),
+            ("Актуализиране", "guide/prs/004-build-update")]) }}
+    </div>
+
+    <div class="hm-row">
+        <a class="hm-card hm-start" href="{{ pathto('start/000-index') }}">
+            <div class="hm-card-h">
+                <span class="hm-ico"><i class="fa-solid fa-rocket"></i></span>
+                <h3>Първи стъпки</h3>
+            </div>
+            <p class="hm-d">Нов сте в Dreem? Започнете оттук: настройки, импорт на данни и първите документи.</p>
+            <span class="hm-btn">Започнете тук</span>
+        </a>
+        <div class="hm-card">
+            <div class="hm-card-h">
+                <span class="hm-ico"><i class="fa-solid fa-bullhorn"></i></span>
+                <h3><a href="{{ pathto('news/000-index') }}">Какво ново</a></h3>
+            </div>
+            {{ posts(home_news) }}
+            <a class="hm-more" href="{{ pathto('news/000-index') }}"
+                >Всички версии<i class="fa-solid fa-arrow-right"></i
+            ></a>
+        </div>
+        <div class="hm-card">
+            <div class="hm-card-h">
+                <span class="hm-ico"><i class="fa-solid fa-newspaper"></i></span>
+                <h3><a href="{{ pathto('blog/000-index') }}">Блог</a></h3>
+            </div>
+            {{ posts(home_blog) }}
+            <a class="hm-more" href="{{ pathto('blog/000-index') }}"
+                >Всички статии<i class="fa-solid fa-arrow-right"></i
+            ></a>
+        </div>
+    </div>
+
+    {% include "help.html" %}
+</div>

@@ -4,6 +4,7 @@
 {#- No search button (the menu has its own field), no "На страницата" button (that column is off), the theme button is in the header -#}
 {%- block extrahead %}
   {{- super() }}
+  {%- if pagename == "index" %}<link rel="stylesheet" href="{{ pathto('_static/home.css', 1) }}">{% endif %}
   <style>.article-header-buttons .search-button, .article-header-buttons .secondary-toggle, .article-header-buttons .theme-switch-button { display: none; }</style>
 {%- endblock extrahead %}
 

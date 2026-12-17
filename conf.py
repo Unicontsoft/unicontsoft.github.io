@@ -142,7 +142,29 @@ def _list_hidden_files(app, docname, source):
         html = '<p>Няма качени файлове.</p>'
     source[0] = source[0].replace(HIDDEN_FILES_MARKER, html)
 
+# Home page: the latest news and blog posts, from their dated file names
+
+def _latest(app, folder, count):
+    import datetime, re
+    items = []
+    for doc in sorted(app.env.found_docs, reverse=True):
+        m = re.match(folder + r'/(\d{4})(\d{2})(\d{2})', doc)
+        if not m or doc.startswith(HIDDEN_DIRS):
+            continue
+        day = datetime.date(*map(int, m.groups()))
+        items.append({"url": app.builder.get_relative_uri("index", doc), "title": app.env.titles[doc].astext().strip(),
+                      "date": day.strftime("%d.%m.%Y"), "new": not items and (datetime.date.today() - day).days <= 7})   # only the newest one, up to 7 days old
+        if len(items) == count:
+            break
+    return items
+
+def _home_context(app, pagename, templatename, context, doctree):
+    if pagename == "index":
+        context["home_news"] = _latest(app, "news", 3)
+        context["home_blog"] = _latest(app, "blog", 3)
+
 def setup(app):
+    app.connect('html-page-context', _home_context)
     app.connect('source-read', _list_hidden_files)
     app.connect('doctree-read', _hide_docs)
     app.connect('build-finished', _copy_hidden_files)

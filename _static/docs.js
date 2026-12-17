@@ -1,9 +1,9 @@
-// Ctrl K goes to the menu's search field, never to the theme's search
+// Ctrl K goes to the home page's search or to the menu's field, never to the theme's search
 window.addEventListener("keydown", function (e) {
     if (!/^k$/i.test(e.key) || e.shiftKey || e.altKey || !(e.ctrlKey || e.metaKey)) return;
     e.preventDefault();
     e.stopImmediatePropagation();
-    var q = document.querySelector(".side-search input");
+    var q = document.querySelector(".hm-search input") || document.querySelector(".side-search input");
     if (q && q.offsetParent) { q.focus(); q.select(); }
 }, true);
 
