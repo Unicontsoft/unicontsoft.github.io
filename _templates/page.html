@@ -1,0 +1,5 @@
+{% extends "!page.html" %}
+
+{% block body %}
+  {{ super() }}{% if not pagename.endswith("index") %}{% include "help.html" %}{% endif %}
+{% endblock body %}

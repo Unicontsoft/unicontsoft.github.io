@@ -289,3 +289,17 @@ html[data-theme="dark"] .bd-article ul.steps li:not(:last-child)::after { backgr
     .site-header .site-theme { margin: 0 -24px 0 auto; }   /* next to the burger */
     .site-header .site-bar > .burger { margin-left: 0; }
 }
+
+/* "Не намерихте отговор?" box (_templates/help.html); the --hm-* colours are shared with home.css */
+.hm, .hm-help { --hm-blue: #1F4E9A; --hm-ink: #13305F; --hm-muted: #5A6477; --hm-line: #E1E6EF; --hm-tint: #F2F6FC; --hm-grad: linear-gradient(135deg, #3E69AF 0%, #3FB3C8 100%); }
+html[data-theme="dark"] :is(.hm, .hm-help) { --hm-ink: #E4E9F2; --hm-muted: #A9B4C6; --hm-line: #2C3546; --hm-tint: #1B2433; --hm-blue: #8FB4F0; }
+.hm-help { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; padding: 1.25rem 1.5rem; border-radius: 16px; background: var(--hm-tint); border: 1px solid var(--hm-line); margin-bottom: 1rem; }
+.hm-help b { display: block; color: var(--hm-ink); font-size: 1.05rem; }
+.hm-help span { color: var(--hm-muted); font-size: 0.92rem; }
+.hm-help .hm-acts { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+.hm-help .hm-acts a { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 10px; background: #FFFFFF; border: 1px solid var(--hm-line); color: var(--hm-blue); font-weight: 600; font-size: 0.9rem; }
+.hm-help .hm-acts a:hover { border-color: #0F6CBD; color: #0F6CBD; text-decoration: none; }
+html[data-theme="dark"] .hm-help .hm-acts a { background: var(--pst-color-background); border-color: var(--hm-line); }
+.hm-help { margin-top: 3rem; }   /* under the article text */
+.hm .hm-help { margin-top: 0; }
+@media (max-width: 700px) { .hm-help .hm-acts { margin-left: 0; } }
