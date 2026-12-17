@@ -1,0 +1,315 @@
+{# from the new site (adm/header.php) #}
+<header class="site-header" id="site-header">
+    <div class="site-bar">
+        <a href="{{ site_url }}" class="site-logo" aria-label="Unicontsoft - начало"><img src="{{ pathto('_static/site/images/usc_darkblue.png', 1) }}" alt="Unicontsoft" width="210" height="16"></a>
+        <nav class="site-nav" aria-label="Основно меню">
+            <button type="button" class="site-tab" aria-expanded="false" aria-controls="panel-products">Софтуерни решения <span class="caret" aria-hidden="true"></span></button>
+            <button type="button" class="site-tab" aria-expanded="false" aria-controls="panel-services">Услуги <span class="caret" aria-hidden="true"></span></button>
+            <button type="button" class="site-tab" aria-expanded="false" aria-controls="panel-help">Помощ <span class="caret" aria-hidden="true"></span></button>
+            <a class="site-tab" href="{{ site_url }}contacts">Контакти</a>
+        </nav>
+        <div class="site-theme">{% include "theme-switcher.html" %}</div>
+        <a class="site-cta" href="{{ manual_pdf_url }}" download>Ръководство Dreem ERP (PDF)</a>
+        <button type="button" class="burger" aria-label="Меню" aria-expanded="false" aria-controls="mobile"><span></span><span></span><span></span></button>
+    </div>
+    <!-- desktop panels -->
+    <div class="panel" id="panel-products" hidden>
+        <div class="panel-in menu-grid3">
+            <a class="prod" href="{{ site_url }}dreem"><span class="prod-img"><svg xmlns="http://www.w3.org/2000/svg" class="product-art pa-erp" viewBox="0 0 360 220" font-family="Raleway, Roboto, sans-serif" aria-hidden="true">
+	<!-- Dreem ERP: invoice with total and a "closed" check, chart card behind it; on hover the bars grow -->
+	<rect x="200" y="32" width="134" height="114" rx="10" fill="#FFFFFF" stroke="#C9D5EA"/>
+	<rect x="236" y="45" width="50" height="7" rx="3.5" fill="#C9D5EA"/><rect x="236" y="57" width="30" height="5" rx="2.5" fill="#E1E6EF"/>
+	<rect class="pa-bar" style="--i:0" x="234" y="104" width="13" height="30" rx="3" fill="#C9D5EA"/>
+	<rect class="pa-bar" style="--i:1" x="252" y="90" width="13" height="44" rx="3" fill="#8FA9D6"/>
+	<rect class="pa-bar" style="--i:2" x="270" y="98" width="13" height="36" rx="3" fill="#C9D5EA"/>
+	<rect class="pa-bar" style="--i:3" x="288" y="80" width="13" height="54" rx="3" fill="#2563EB"/>
+	<rect class="pa-bar" style="--i:4" x="306" y="68" width="13" height="66" rx="3" fill="#1F4E9A"/>
+	<rect x="32" y="51" width="196" height="156" rx="10" fill="#13305F" opacity=".08"/>
+	<rect x="28" y="46" width="196" height="156" rx="10" fill="#FFFFFF" stroke="#C9D5EA"/>
+	<rect x="42" y="60" width="24" height="24" rx="6" fill="#1F4E9A"/><path d="M49 67h10M49 72h10M49 77h6" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+	<rect x="74" y="63" width="72" height="8" rx="4" fill="#13305F"/><rect x="74" y="76" width="46" height="6" rx="3" fill="#C9D5EA"/>
+	<rect x="36" y="111" width="180" height="18" rx="4" fill="#E6EEFA"/>
+	<rect x="44" y="98" width="8" height="8" rx="2" fill="#B9C8E2"/><rect x="58" y="99" width="86" height="6" rx="3" fill="#DCE3EE"/><rect x="176" y="99" width="34" height="6" rx="3" fill="#B9C8E2"/>
+	<rect x="44" y="116" width="8" height="8" rx="2" fill="#2563EB"/><rect x="58" y="117" width="70" height="6" rx="3" fill="#B9C8E2"/><rect x="176" y="117" width="34" height="6" rx="3" fill="#8FA9D6"/>
+	<rect x="44" y="134" width="8" height="8" rx="2" fill="#B9C8E2"/><rect x="58" y="135" width="96" height="6" rx="3" fill="#DCE3EE"/><rect x="176" y="135" width="34" height="6" rx="3" fill="#B9C8E2"/>
+	<rect x="44" y="152" width="8" height="8" rx="2" fill="#B9C8E2"/><rect x="58" y="153" width="60" height="6" rx="3" fill="#DCE3EE"/><rect x="176" y="153" width="34" height="6" rx="3" fill="#B9C8E2"/>
+	<line x1="42" y1="170" x2="210" y2="170" stroke="#E1E6EF" stroke-width="2"/>
+	<rect x="44" y="181" width="40" height="7" rx="3.5" fill="#C9D5EA"/>
+	<text x="210" y="190" text-anchor="end" font-size="17" font-weight="700" fill="#13305F">334.66 €</text>
+	<circle cx="220" cy="50" r="13" fill="#22A06B" stroke="#FFFFFF" stroke-width="3"/><path d="M214 50l4 4 8-8" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</span><b>Dreem ERP</b><span>Търговия, склад, производство, ТРЗ и счетоводство</span></a>
+            <a class="prod" href="{{ site_url }}pos"><span class="prod-img"><svg xmlns="http://www.w3.org/2000/svg" class="product-art pa-pos" viewBox="0 0 360 220" font-family="Raleway, Roboto, sans-serif" aria-hidden="true">
+	<!-- Dreem POS: touch terminal on a cash drawer, card pinpad on the left, barcode scanner reading a product box on the right; on hover the laser flashes and the item appears on the receipt -->
+	<!-- cash drawer and terminal stand -->
+	<rect x="80" y="180" width="200" height="30" rx="5" fill="#3A4456"/><rect x="80" y="180" width="200" height="5" rx="2.5" fill="#4A5568"/>
+	<rect x="160" y="195" width="40" height="4" rx="2" fill="#1E2533"/><circle cx="262" cy="197" r="3" fill="#8E98A8"/>
+	<path d="M168 144h24l6 26h-36z" fill="#AEB7C5"/><rect x="132" y="168" width="96" height="12" rx="5" fill="#8E98A8"/>
+	<!-- touch screen: receipt with total, product tiles -->
+	<rect x="92" y="14" width="176" height="130" rx="10" fill="#1E2533"/>
+	<rect x="99" y="21" width="162" height="116" rx="4" fill="#F2F6FC"/>
+	<rect x="104" y="26" width="58" height="106" rx="3" fill="#FFFFFF"/>
+	<rect x="104" y="26" width="58" height="18" rx="3" fill="#13305F"/>
+	<text x="158" y="39" text-anchor="end" font-size="9.5" font-weight="700" fill="#FFFFFF">686.20 €</text>
+	<rect x="108" y="52" width="30" height="4" rx="2" fill="#DCE3EE"/><rect x="145" y="52" width="12" height="4" rx="2" fill="#B9C8E2"/>
+	<rect x="108" y="63" width="22" height="4" rx="2" fill="#DCE3EE"/><rect x="145" y="63" width="12" height="4" rx="2" fill="#B9C8E2"/>
+	<rect x="108" y="74" width="34" height="4" rx="2" fill="#DCE3EE"/><rect x="145" y="74" width="12" height="4" rx="2" fill="#B9C8E2"/>
+	<rect x="108" y="85" width="26" height="4" rx="2" fill="#DCE3EE"/><rect x="145" y="85" width="12" height="4" rx="2" fill="#B9C8E2"/>
+	<g class="pa-new" opacity="0"><rect x="106" y="94" width="54" height="9" rx="2" fill="#E6EEFA"/><rect x="108" y="96.5" width="28" height="4" rx="2" fill="#8FA9D6"/><rect x="145" y="96.5" width="12" height="4" rx="2" fill="#2563EB"/></g>
+	<rect x="107" y="116" width="25" height="11" rx="3" fill="#2563EB"/><rect x="135" y="116" width="24" height="11" rx="3" fill="#22A06B"/>
+	<g fill="#FFFFFF" fill-opacity=".85">
+		<rect x="167" y="26" width="27" height="24" rx="3" fill="#1F4E9A" fill-opacity="1"/><rect x="197" y="26" width="27" height="24" rx="3" fill="#2563EB" fill-opacity="1"/><rect x="227" y="26" width="27" height="24" rx="3" fill="#8FA9D6" fill-opacity="1"/>
+		<rect x="167" y="53" width="27" height="24" rx="3" fill="#D69A3A" fill-opacity="1"/><rect class="pa-tap" x="197" y="53" width="27" height="24" rx="3" fill="#D69A3A" fill-opacity="1"/><rect x="227" y="53" width="27" height="24" rx="3" fill="#D69A3A" fill-opacity="1"/>
+		<rect x="167" y="80" width="27" height="24" rx="3" fill="#6BAF5B" fill-opacity="1"/><rect x="197" y="80" width="27" height="24" rx="3" fill="#C0504D" fill-opacity="1"/><rect x="227" y="80" width="27" height="24" rx="3" fill="#8FA9D6" fill-opacity="1"/>
+		<rect x="167" y="107" width="27" height="24" rx="3" fill="#D69A3A" fill-opacity="1"/><rect x="197" y="107" width="27" height="24" rx="3" fill="#1F4E9A" fill-opacity="1"/><rect x="227" y="107" width="27" height="24" rx="3" fill="#6BAF5B" fill-opacity="1"/>
+		<rect x="172" y="42" width="14" height="3.5" rx="1.75"/><rect x="202" y="42" width="14" height="3.5" rx="1.75"/><rect x="232" y="42" width="14" height="3.5" rx="1.75"/>
+		<rect x="172" y="69" width="14" height="3.5" rx="1.75"/><rect x="202" y="69" width="14" height="3.5" rx="1.75"/><rect x="232" y="69" width="14" height="3.5" rx="1.75"/>
+		<rect x="172" y="96" width="14" height="3.5" rx="1.75"/><rect x="202" y="96" width="14" height="3.5" rx="1.75"/><rect x="232" y="96" width="14" height="3.5" rx="1.75"/>
+		<rect x="172" y="123" width="14" height="3.5" rx="1.75"/><rect x="202" y="123" width="14" height="3.5" rx="1.75"/><rect x="232" y="123" width="14" height="3.5" rx="1.75"/>
+	</g>
+	<!-- barcode scanner reading a product box; the scanned item appears on the receipt -->
+	<rect x="280" y="172" width="56" height="38" rx="4" fill="#D69A3A"/><rect x="280" y="172" width="56" height="6" rx="2" fill="#C0842C"/>
+	<rect x="290" y="182" width="36" height="22" rx="2" fill="#FFFFFF"/>
+	<g fill="#1E2533"><rect x="294" y="185" width="1.5" height="15"/><rect x="297" y="185" width="1" height="15"/><rect x="299.5" y="185" width="2" height="15"/><rect x="303" y="185" width="1" height="15"/><rect x="305.5" y="185" width="2.5" height="15"/><rect x="309.5" y="185" width="1" height="15"/><rect x="312" y="185" width="1.5" height="15"/><rect x="315" y="185" width="1" height="15"/><rect x="317.5" y="185" width="2" height="15"/><rect x="321" y="185" width="1" height="15"/></g>
+	<g class="pa-laser" opacity=".5"><path d="M302 140L290 188h36z" fill="#E5484D" opacity=".18"/><line x1="289" y1="192" x2="327" y2="192" stroke="#E5484D" stroke-width="1.5"/></g>
+	<g transform="translate(294.4 136.5) rotate(-70) scale(.78)">
+		<path d="M30 14h18l6 38a6 6 0 0 1-6 6h-8a6 6 0 0 1-6-5z" fill="#2B3445"/>
+		<rect x="0" y="0" width="56" height="22" rx="10" fill="#3A4456"/>
+		<rect x="24" y="18" width="6" height="12" rx="3" fill="#1E2533"/>
+		<rect x="-1" y="4" width="6" height="14" rx="2" fill="#E5484D"/>
+	</g>
+	<!-- card pinpad: contactless on the screen, green check after payment -->
+	<rect x="22" y="128" width="46" height="82" rx="9" fill="#2B3445"/>
+	<rect x="28" y="134" width="34" height="22" rx="3" fill="#E6EEFA"/>
+	<path d="M41 140.5a6 6 0 0 1 0 9M45 138a10 10 0 0 1 0 14M49 135.5a14 14 0 0 1 0 19" fill="none" stroke="#1F4E9A" stroke-width="1.6" stroke-linecap="round"/>
+	<g class="pa-ok" opacity="0"><rect x="28" y="134" width="34" height="22" rx="3" fill="#22A06B"/><path d="M39 145l4 4 8-8" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+	<g fill="#5A6477">
+		<rect x="30" y="162" width="8" height="6" rx="2"/><rect x="41" y="162" width="8" height="6" rx="2"/><rect x="52" y="162" width="8" height="6" rx="2"/>
+		<rect x="30" y="171" width="8" height="6" rx="2"/><rect x="41" y="171" width="8" height="6" rx="2"/><rect x="52" y="171" width="8" height="6" rx="2"/>
+		<rect x="30" y="180" width="8" height="6" rx="2"/><rect x="41" y="180" width="8" height="6" rx="2"/><rect x="52" y="180" width="8" height="6" rx="2"/>
+	</g>
+	<rect x="30" y="192" width="8" height="8" rx="2" fill="#C0504D"/><rect x="41" y="192" width="8" height="8" rx="2" fill="#D69A3A"/><rect x="52" y="192" width="8" height="8" rx="2" fill="#22A06B"/>
+</svg>
+</span><b>Dreem POS</b><span>Каса за магазин и ресторант</span></a>
+            <a class="prod" href="{{ site_url }}dreemmobile"><span class="prod-img"><svg xmlns="http://www.w3.org/2000/svg" class="product-art pa-mobile" viewBox="0 0 360 220" font-family="Raleway, Roboto, sans-serif" aria-hidden="true">
+	<!-- Dreem Mobile: on the road - phone with an invoice, card paying contactless, portable printer issuing the invoice, van behind -->
+	<!-- delivery van in the background -->
+	<g fill="#DCE5F3">
+		<rect x="206" y="62" width="104" height="92" rx="6"/>
+		<path d="M310 92h22l16 24v38h-38z"/>
+		<circle cx="236" cy="156" r="12"/><circle cx="324" cy="156" r="12"/>
+	</g>
+	<path d="M314 97h16l11 17h-27z" fill="#F2F6FC"/>
+	<circle cx="236" cy="156" r="5" fill="#F2F6FC"/><circle cx="324" cy="156" r="5" fill="#F2F6FC"/>
+	<!-- portable printer: invoice comes out of the slot -->
+	<g class="pa-paper">
+		<path d="M252 153V86l4-4 4 4 4-4 4 4 4-4 4 4 4-4 4 4 4-4V153z" fill="#FFFFFF" stroke="#C9D5EA"/>
+		<rect x="257" y="92" width="26" height="4" rx="2" fill="#13305F"/>
+		<rect x="257" y="102" width="22" height="3" rx="1.5" fill="#DCE3EE"/><rect x="257" y="109" width="16" height="3" rx="1.5" fill="#DCE3EE"/>
+		<rect x="257" y="116" width="20" height="3" rx="1.5" fill="#DCE3EE"/><rect x="257" y="123" width="14" height="3" rx="1.5" fill="#DCE3EE"/>
+		<rect x="257" y="133" width="26" height="4" rx="2" fill="#2563EB"/>
+	</g>
+	<rect x="240" y="152" width="60" height="56" rx="10" fill="#2B3445"/><rect x="248" y="150" width="44" height="5" rx="2.5" fill="#1E2533"/>
+	<rect x="248" y="168" width="22" height="9" rx="2" fill="#3A4456"/><circle cx="288" cy="172" r="3" fill="#22A06B"/>
+	<rect x="248" y="188" width="44" height="4" rx="2" fill="#3A4456"/>
+	<!-- bluetooth link phone to printer -->
+	<path class="pa-link" opacity=".35" d="M206 132q22 -4 32 22" fill="none" stroke="#2563EB" stroke-width="2" stroke-dasharray="3 4" stroke-linecap="round"/>
+	<!-- phone: invoice with total and pay button -->
+	<rect x="116" y="28" width="92" height="186" rx="16" fill="#13305F" opacity=".10"/>
+	<rect x="112" y="22" width="92" height="186" rx="16" fill="#1E2533"/><rect x="118" y="34" width="80" height="162" rx="9" fill="#FFFFFF"/><rect x="146" y="27" width="24" height="4" rx="2" fill="#3A4456"/>
+	<rect x="125" y="43" width="14" height="14" rx="4" fill="#1F4E9A"/><path d="M129 47.5h6M129 50.5h6M129 53.5h4" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/>
+	<rect x="144" y="45" width="40" height="5" rx="2.5" fill="#13305F"/><rect x="144" y="53" width="26" height="4" rx="2" fill="#C9D5EA"/>
+	<rect x="126" y="68" width="34" height="4" rx="2" fill="#DCE3EE"/><rect x="176" y="68" width="14" height="4" rx="2" fill="#B9C8E2"/>
+	<rect x="126" y="80" width="26" height="4" rx="2" fill="#DCE3EE"/><rect x="176" y="80" width="14" height="4" rx="2" fill="#B9C8E2"/>
+	<rect x="126" y="92" width="38" height="4" rx="2" fill="#DCE3EE"/><rect x="176" y="92" width="14" height="4" rx="2" fill="#B9C8E2"/>
+	<rect x="126" y="104" width="22" height="4" rx="2" fill="#DCE3EE"/><rect x="176" y="104" width="14" height="4" rx="2" fill="#B9C8E2"/>
+	<line x1="124" y1="116" x2="192" y2="116" stroke="#E1E6EF" stroke-width="1.5"/>
+	<rect x="126" y="132" width="20" height="4" rx="2" fill="#C9D5EA"/>
+	<text x="192" y="138" text-anchor="end" font-size="13" font-weight="700" fill="#13305F">128.40 €</text>
+	<rect x="124" y="150" width="68" height="18" rx="9" fill="#2563EB"/><rect x="146" y="157" width="24" height="4" rx="2" fill="#FFFFFF"/>
+	<g class="pa-ok" opacity="0"><rect x="124" y="150" width="68" height="18" rx="9" fill="#22A06B"/><path d="M152 159l3 3 6-6" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+	<rect x="126" y="178" width="30" height="4" rx="2" fill="#E1E6EF"/><rect x="166" y="178" width="24" height="4" rx="2" fill="#E1E6EF"/>
+	<!-- bank card paying contactless -->
+	<g class="pa-waves" opacity="0" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round"><path d="M101 122a8 8 0 0 1 0 12M105 118a14 14 0 0 1 0 20"/></g>
+	<g class="pa-pay"><g transform="rotate(-14 62 148)">
+		<rect x="24" y="124" width="76" height="48" rx="6" fill="#1F4E9A"/>
+		<rect x="34" y="136" width="13" height="10" rx="2" fill="#D69A3A"/>
+		<path d="M54 138a4 4 0 0 1 0 6M57.5 136a7 7 0 0 1 0 10" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round"/>
+		<rect x="34" y="156" width="44" height="4" rx="2" fill="#8FA9D6"/><rect x="34" y="163" width="22" height="3" rx="1.5" fill="#8FA9D6"/>
+	</g></g>
+</svg>
+</span><b>Dreem Mobile</b><span>Продажби и анализи от телефон и таблет</span></a>
+        </div>
+        <div class="panel-links"><a href="{{ site_url }}features">Функционалности на Dreem ERP</a></div>
+    </div>
+    <div class="panel" id="panel-services" hidden>
+        <div class="panel-in menu-grid4">
+            <a class="box" href="{{ site_url }}saas"><b>SaaS</b><span>Dreem в облака, без собствен сървър</span></a>
+            <a class="box" href="{{ site_url }}training"><b>Обучение и внедряване</b><span>Настройка на системата и обучение на екипа</span></a>
+            <a class="box" href="{{ site_url }}support"><b>Поддръжка</b><span>Помощ по телефон, имейл и отдалечен достъп</span></a>
+            <a class="box" href="{{ site_url }}accounting"><b>Счетоводни консултации</b><span>Съдействие по счетоводни въпроси в Dreem</span></a>
+        </div>
+    </div>
+    <div class="panel" id="panel-help" hidden>
+        <div class="panel-in menu-grid3">
+            <a class="box" href="{{ pathto(master_doc) }}"><b>Документация</b><span>Ръководства и статии</span></a>
+            <a class="box" href="{{ site_url }}faq"><b>Често задавани въпроси</b><span>Бързи отговори на най-честите въпроси</span></a>
+            <a class="box" href="https://www.unicontsoft.com/forum" target="_blank" rel="noopener"><b>Форум</b><span>Въпроси и отговори от потребители на Dreem</span></a>
+        </div>
+    </div>
+    <!-- phone menu -->
+    <div class="mobile" id="mobile" hidden>
+        <details class="acc slide">
+            <summary>Софтуерни решения</summary>
+            <div class="acc-body">
+                <a class="mprod" href="{{ site_url }}dreem"><span class="mprod-img"><svg xmlns="http://www.w3.org/2000/svg" class="product-art pa-erp" viewBox="0 0 360 220" font-family="Raleway, Roboto, sans-serif" aria-hidden="true">
+	<!-- Dreem ERP: invoice with total and a "closed" check, chart card behind it; on hover the bars grow -->
+	<rect x="200" y="32" width="134" height="114" rx="10" fill="#FFFFFF" stroke="#C9D5EA"/>
+	<rect x="236" y="45" width="50" height="7" rx="3.5" fill="#C9D5EA"/><rect x="236" y="57" width="30" height="5" rx="2.5" fill="#E1E6EF"/>
+	<rect class="pa-bar" style="--i:0" x="234" y="104" width="13" height="30" rx="3" fill="#C9D5EA"/>
+	<rect class="pa-bar" style="--i:1" x="252" y="90" width="13" height="44" rx="3" fill="#8FA9D6"/>
+	<rect class="pa-bar" style="--i:2" x="270" y="98" width="13" height="36" rx="3" fill="#C9D5EA"/>
+	<rect class="pa-bar" style="--i:3" x="288" y="80" width="13" height="54" rx="3" fill="#2563EB"/>
+	<rect class="pa-bar" style="--i:4" x="306" y="68" width="13" height="66" rx="3" fill="#1F4E9A"/>
+	<rect x="32" y="51" width="196" height="156" rx="10" fill="#13305F" opacity=".08"/>
+	<rect x="28" y="46" width="196" height="156" rx="10" fill="#FFFFFF" stroke="#C9D5EA"/>
+	<rect x="42" y="60" width="24" height="24" rx="6" fill="#1F4E9A"/><path d="M49 67h10M49 72h10M49 77h6" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+	<rect x="74" y="63" width="72" height="8" rx="4" fill="#13305F"/><rect x="74" y="76" width="46" height="6" rx="3" fill="#C9D5EA"/>
+	<rect x="36" y="111" width="180" height="18" rx="4" fill="#E6EEFA"/>
+	<rect x="44" y="98" width="8" height="8" rx="2" fill="#B9C8E2"/><rect x="58" y="99" width="86" height="6" rx="3" fill="#DCE3EE"/><rect x="176" y="99" width="34" height="6" rx="3" fill="#B9C8E2"/>
+	<rect x="44" y="116" width="8" height="8" rx="2" fill="#2563EB"/><rect x="58" y="117" width="70" height="6" rx="3" fill="#B9C8E2"/><rect x="176" y="117" width="34" height="6" rx="3" fill="#8FA9D6"/>
+	<rect x="44" y="134" width="8" height="8" rx="2" fill="#B9C8E2"/><rect x="58" y="135" width="96" height="6" rx="3" fill="#DCE3EE"/><rect x="176" y="135" width="34" height="6" rx="3" fill="#B9C8E2"/>
+	<rect x="44" y="152" width="8" height="8" rx="2" fill="#B9C8E2"/><rect x="58" y="153" width="60" height="6" rx="3" fill="#DCE3EE"/><rect x="176" y="153" width="34" height="6" rx="3" fill="#B9C8E2"/>
+	<line x1="42" y1="170" x2="210" y2="170" stroke="#E1E6EF" stroke-width="2"/>
+	<rect x="44" y="181" width="40" height="7" rx="3.5" fill="#C9D5EA"/>
+	<text x="210" y="190" text-anchor="end" font-size="17" font-weight="700" fill="#13305F">334.66 €</text>
+	<circle cx="220" cy="50" r="13" fill="#22A06B" stroke="#FFFFFF" stroke-width="3"/><path d="M214 50l4 4 8-8" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</span><span><b>Dreem ERP</b><small>Търговия, склад, производство, ТРЗ и счетоводство</small></span></a>
+                <a class="mprod" href="{{ site_url }}pos"><span class="mprod-img"><svg xmlns="http://www.w3.org/2000/svg" class="product-art pa-pos" viewBox="0 0 360 220" font-family="Raleway, Roboto, sans-serif" aria-hidden="true">
+	<!-- Dreem POS: touch terminal on a cash drawer, card pinpad on the left, barcode scanner reading a product box on the right; on hover the laser flashes and the item appears on the receipt -->
+	<!-- cash drawer and terminal stand -->
+	<rect x="80" y="180" width="200" height="30" rx="5" fill="#3A4456"/><rect x="80" y="180" width="200" height="5" rx="2.5" fill="#4A5568"/>
+	<rect x="160" y="195" width="40" height="4" rx="2" fill="#1E2533"/><circle cx="262" cy="197" r="3" fill="#8E98A8"/>
+	<path d="M168 144h24l6 26h-36z" fill="#AEB7C5"/><rect x="132" y="168" width="96" height="12" rx="5" fill="#8E98A8"/>
+	<!-- touch screen: receipt with total, product tiles -->
+	<rect x="92" y="14" width="176" height="130" rx="10" fill="#1E2533"/>
+	<rect x="99" y="21" width="162" height="116" rx="4" fill="#F2F6FC"/>
+	<rect x="104" y="26" width="58" height="106" rx="3" fill="#FFFFFF"/>
+	<rect x="104" y="26" width="58" height="18" rx="3" fill="#13305F"/>
+	<text x="158" y="39" text-anchor="end" font-size="9.5" font-weight="700" fill="#FFFFFF">686.20 €</text>
+	<rect x="108" y="52" width="30" height="4" rx="2" fill="#DCE3EE"/><rect x="145" y="52" width="12" height="4" rx="2" fill="#B9C8E2"/>
+	<rect x="108" y="63" width="22" height="4" rx="2" fill="#DCE3EE"/><rect x="145" y="63" width="12" height="4" rx="2" fill="#B9C8E2"/>
+	<rect x="108" y="74" width="34" height="4" rx="2" fill="#DCE3EE"/><rect x="145" y="74" width="12" height="4" rx="2" fill="#B9C8E2"/>
+	<rect x="108" y="85" width="26" height="4" rx="2" fill="#DCE3EE"/><rect x="145" y="85" width="12" height="4" rx="2" fill="#B9C8E2"/>
+	<g class="pa-new" opacity="0"><rect x="106" y="94" width="54" height="9" rx="2" fill="#E6EEFA"/><rect x="108" y="96.5" width="28" height="4" rx="2" fill="#8FA9D6"/><rect x="145" y="96.5" width="12" height="4" rx="2" fill="#2563EB"/></g>
+	<rect x="107" y="116" width="25" height="11" rx="3" fill="#2563EB"/><rect x="135" y="116" width="24" height="11" rx="3" fill="#22A06B"/>
+	<g fill="#FFFFFF" fill-opacity=".85">
+		<rect x="167" y="26" width="27" height="24" rx="3" fill="#1F4E9A" fill-opacity="1"/><rect x="197" y="26" width="27" height="24" rx="3" fill="#2563EB" fill-opacity="1"/><rect x="227" y="26" width="27" height="24" rx="3" fill="#8FA9D6" fill-opacity="1"/>
+		<rect x="167" y="53" width="27" height="24" rx="3" fill="#D69A3A" fill-opacity="1"/><rect class="pa-tap" x="197" y="53" width="27" height="24" rx="3" fill="#D69A3A" fill-opacity="1"/><rect x="227" y="53" width="27" height="24" rx="3" fill="#D69A3A" fill-opacity="1"/>
+		<rect x="167" y="80" width="27" height="24" rx="3" fill="#6BAF5B" fill-opacity="1"/><rect x="197" y="80" width="27" height="24" rx="3" fill="#C0504D" fill-opacity="1"/><rect x="227" y="80" width="27" height="24" rx="3" fill="#8FA9D6" fill-opacity="1"/>
+		<rect x="167" y="107" width="27" height="24" rx="3" fill="#D69A3A" fill-opacity="1"/><rect x="197" y="107" width="27" height="24" rx="3" fill="#1F4E9A" fill-opacity="1"/><rect x="227" y="107" width="27" height="24" rx="3" fill="#6BAF5B" fill-opacity="1"/>
+		<rect x="172" y="42" width="14" height="3.5" rx="1.75"/><rect x="202" y="42" width="14" height="3.5" rx="1.75"/><rect x="232" y="42" width="14" height="3.5" rx="1.75"/>
+		<rect x="172" y="69" width="14" height="3.5" rx="1.75"/><rect x="202" y="69" width="14" height="3.5" rx="1.75"/><rect x="232" y="69" width="14" height="3.5" rx="1.75"/>
+		<rect x="172" y="96" width="14" height="3.5" rx="1.75"/><rect x="202" y="96" width="14" height="3.5" rx="1.75"/><rect x="232" y="96" width="14" height="3.5" rx="1.75"/>
+		<rect x="172" y="123" width="14" height="3.5" rx="1.75"/><rect x="202" y="123" width="14" height="3.5" rx="1.75"/><rect x="232" y="123" width="14" height="3.5" rx="1.75"/>
+	</g>
+	<!-- barcode scanner reading a product box; the scanned item appears on the receipt -->
+	<rect x="280" y="172" width="56" height="38" rx="4" fill="#D69A3A"/><rect x="280" y="172" width="56" height="6" rx="2" fill="#C0842C"/>
+	<rect x="290" y="182" width="36" height="22" rx="2" fill="#FFFFFF"/>
+	<g fill="#1E2533"><rect x="294" y="185" width="1.5" height="15"/><rect x="297" y="185" width="1" height="15"/><rect x="299.5" y="185" width="2" height="15"/><rect x="303" y="185" width="1" height="15"/><rect x="305.5" y="185" width="2.5" height="15"/><rect x="309.5" y="185" width="1" height="15"/><rect x="312" y="185" width="1.5" height="15"/><rect x="315" y="185" width="1" height="15"/><rect x="317.5" y="185" width="2" height="15"/><rect x="321" y="185" width="1" height="15"/></g>
+	<g class="pa-laser" opacity=".5"><path d="M302 140L290 188h36z" fill="#E5484D" opacity=".18"/><line x1="289" y1="192" x2="327" y2="192" stroke="#E5484D" stroke-width="1.5"/></g>
+	<g transform="translate(294.4 136.5) rotate(-70) scale(.78)">
+		<path d="M30 14h18l6 38a6 6 0 0 1-6 6h-8a6 6 0 0 1-6-5z" fill="#2B3445"/>
+		<rect x="0" y="0" width="56" height="22" rx="10" fill="#3A4456"/>
+		<rect x="24" y="18" width="6" height="12" rx="3" fill="#1E2533"/>
+		<rect x="-1" y="4" width="6" height="14" rx="2" fill="#E5484D"/>
+	</g>
+	<!-- card pinpad: contactless on the screen, green check after payment -->
+	<rect x="22" y="128" width="46" height="82" rx="9" fill="#2B3445"/>
+	<rect x="28" y="134" width="34" height="22" rx="3" fill="#E6EEFA"/>
+	<path d="M41 140.5a6 6 0 0 1 0 9M45 138a10 10 0 0 1 0 14M49 135.5a14 14 0 0 1 0 19" fill="none" stroke="#1F4E9A" stroke-width="1.6" stroke-linecap="round"/>
+	<g class="pa-ok" opacity="0"><rect x="28" y="134" width="34" height="22" rx="3" fill="#22A06B"/><path d="M39 145l4 4 8-8" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+	<g fill="#5A6477">
+		<rect x="30" y="162" width="8" height="6" rx="2"/><rect x="41" y="162" width="8" height="6" rx="2"/><rect x="52" y="162" width="8" height="6" rx="2"/>
+		<rect x="30" y="171" width="8" height="6" rx="2"/><rect x="41" y="171" width="8" height="6" rx="2"/><rect x="52" y="171" width="8" height="6" rx="2"/>
+		<rect x="30" y="180" width="8" height="6" rx="2"/><rect x="41" y="180" width="8" height="6" rx="2"/><rect x="52" y="180" width="8" height="6" rx="2"/>
+	</g>
+	<rect x="30" y="192" width="8" height="8" rx="2" fill="#C0504D"/><rect x="41" y="192" width="8" height="8" rx="2" fill="#D69A3A"/><rect x="52" y="192" width="8" height="8" rx="2" fill="#22A06B"/>
+</svg>
+</span><span><b>Dreem POS</b><small>Каса за магазин и ресторант</small></span></a>
+                <a class="mprod" href="{{ site_url }}dreemmobile"><span class="mprod-img"><svg xmlns="http://www.w3.org/2000/svg" class="product-art pa-mobile" viewBox="0 0 360 220" font-family="Raleway, Roboto, sans-serif" aria-hidden="true">
+	<!-- Dreem Mobile: on the road - phone with an invoice, card paying contactless, portable printer issuing the invoice, van behind -->
+	<!-- delivery van in the background -->
+	<g fill="#DCE5F3">
+		<rect x="206" y="62" width="104" height="92" rx="6"/>
+		<path d="M310 92h22l16 24v38h-38z"/>
+		<circle cx="236" cy="156" r="12"/><circle cx="324" cy="156" r="12"/>
+	</g>
+	<path d="M314 97h16l11 17h-27z" fill="#F2F6FC"/>
+	<circle cx="236" cy="156" r="5" fill="#F2F6FC"/><circle cx="324" cy="156" r="5" fill="#F2F6FC"/>
+	<!-- portable printer: invoice comes out of the slot -->
+	<g class="pa-paper">
+		<path d="M252 153V86l4-4 4 4 4-4 4 4 4-4 4 4 4-4 4 4 4-4V153z" fill="#FFFFFF" stroke="#C9D5EA"/>
+		<rect x="257" y="92" width="26" height="4" rx="2" fill="#13305F"/>
+		<rect x="257" y="102" width="22" height="3" rx="1.5" fill="#DCE3EE"/><rect x="257" y="109" width="16" height="3" rx="1.5" fill="#DCE3EE"/>
+		<rect x="257" y="116" width="20" height="3" rx="1.5" fill="#DCE3EE"/><rect x="257" y="123" width="14" height="3" rx="1.5" fill="#DCE3EE"/>
+		<rect x="257" y="133" width="26" height="4" rx="2" fill="#2563EB"/>
+	</g>
+	<rect x="240" y="152" width="60" height="56" rx="10" fill="#2B3445"/><rect x="248" y="150" width="44" height="5" rx="2.5" fill="#1E2533"/>
+	<rect x="248" y="168" width="22" height="9" rx="2" fill="#3A4456"/><circle cx="288" cy="172" r="3" fill="#22A06B"/>
+	<rect x="248" y="188" width="44" height="4" rx="2" fill="#3A4456"/>
+	<!-- bluetooth link phone to printer -->
+	<path class="pa-link" opacity=".35" d="M206 132q22 -4 32 22" fill="none" stroke="#2563EB" stroke-width="2" stroke-dasharray="3 4" stroke-linecap="round"/>
+	<!-- phone: invoice with total and pay button -->
+	<rect x="116" y="28" width="92" height="186" rx="16" fill="#13305F" opacity=".10"/>
+	<rect x="112" y="22" width="92" height="186" rx="16" fill="#1E2533"/><rect x="118" y="34" width="80" height="162" rx="9" fill="#FFFFFF"/><rect x="146" y="27" width="24" height="4" rx="2" fill="#3A4456"/>
+	<rect x="125" y="43" width="14" height="14" rx="4" fill="#1F4E9A"/><path d="M129 47.5h6M129 50.5h6M129 53.5h4" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/>
+	<rect x="144" y="45" width="40" height="5" rx="2.5" fill="#13305F"/><rect x="144" y="53" width="26" height="4" rx="2" fill="#C9D5EA"/>
+	<rect x="126" y="68" width="34" height="4" rx="2" fill="#DCE3EE"/><rect x="176" y="68" width="14" height="4" rx="2" fill="#B9C8E2"/>
+	<rect x="126" y="80" width="26" height="4" rx="2" fill="#DCE3EE"/><rect x="176" y="80" width="14" height="4" rx="2" fill="#B9C8E2"/>
+	<rect x="126" y="92" width="38" height="4" rx="2" fill="#DCE3EE"/><rect x="176" y="92" width="14" height="4" rx="2" fill="#B9C8E2"/>
+	<rect x="126" y="104" width="22" height="4" rx="2" fill="#DCE3EE"/><rect x="176" y="104" width="14" height="4" rx="2" fill="#B9C8E2"/>
+	<line x1="124" y1="116" x2="192" y2="116" stroke="#E1E6EF" stroke-width="1.5"/>
+	<rect x="126" y="132" width="20" height="4" rx="2" fill="#C9D5EA"/>
+	<text x="192" y="138" text-anchor="end" font-size="13" font-weight="700" fill="#13305F">128.40 €</text>
+	<rect x="124" y="150" width="68" height="18" rx="9" fill="#2563EB"/><rect x="146" y="157" width="24" height="4" rx="2" fill="#FFFFFF"/>
+	<g class="pa-ok" opacity="0"><rect x="124" y="150" width="68" height="18" rx="9" fill="#22A06B"/><path d="M152 159l3 3 6-6" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+	<rect x="126" y="178" width="30" height="4" rx="2" fill="#E1E6EF"/><rect x="166" y="178" width="24" height="4" rx="2" fill="#E1E6EF"/>
+	<!-- bank card paying contactless -->
+	<g class="pa-waves" opacity="0" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round"><path d="M101 122a8 8 0 0 1 0 12M105 118a14 14 0 0 1 0 20"/></g>
+	<g class="pa-pay"><g transform="rotate(-14 62 148)">
+		<rect x="24" y="124" width="76" height="48" rx="6" fill="#1F4E9A"/>
+		<rect x="34" y="136" width="13" height="10" rx="2" fill="#D69A3A"/>
+		<path d="M54 138a4 4 0 0 1 0 6M57.5 136a7 7 0 0 1 0 10" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round"/>
+		<rect x="34" y="156" width="44" height="4" rx="2" fill="#8FA9D6"/><rect x="34" y="163" width="22" height="3" rx="1.5" fill="#8FA9D6"/>
+	</g></g>
+</svg>
+</span><span><b>Dreem Mobile</b><small>Продажби и анализи от телефон и таблет</small></span></a>
+                <a class="mlink" href="{{ site_url }}features">Функционалности на Dreem ERP</a>
+            </div>
+        </details>
+        <details class="acc slide">
+            <summary>Услуги</summary>
+            <div class="acc-body">
+                <a class="mitem" href="{{ site_url }}saas">SaaS</a>
+                <a class="mitem" href="{{ site_url }}training">Обучение и внедряване</a>
+                <a class="mitem" href="{{ site_url }}support">Поддръжка</a>
+                <a class="mitem" href="{{ site_url }}accounting">Счетоводни консултации</a>
+            </div>
+        </details>
+        <details class="acc slide">
+            <summary>Помощ</summary>
+            <div class="acc-body">
+                <a class="mitem" href="{{ pathto(master_doc) }}">Документация</a>
+                <a class="mitem" href="{{ site_url }}faq">Често задавани въпроси</a>
+                <a class="mitem" href="https://www.unicontsoft.com/forum" target="_blank" rel="noopener">Форум</a>
+            </div>
+        </details>
+        <a class="acc-link" href="{{ site_url }}contacts">Контакти</a>
+        <div class="mobile-btns">
+            <a class="site-cta" href="{{ manual_pdf_url }}" download>Ръководство (PDF)</a>
+            <a class="mphone" href="tel:+35929523595">02 952 35 95</a>
+        </div>
+    </div>
+</header>

@@ -1,0 +1,6 @@
+{#- The home page (and its Dreem copy) is drawn by home.html in place of index.md, which holds only its title and the menu's toctrees -#}
+{% extends "!page.html" %}
+
+{% block body %}
+  {%- if pagename in ("index", "internal/dreem") %}{% include "home.html" %}{% else %}{{ super() }}{% if not pagename.endswith("index") %}{% include "help.html" %}{% endif %}{% endif %}
+{% endblock body %}
