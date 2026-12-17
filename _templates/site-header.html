@@ -5,11 +5,11 @@
         <nav class="site-nav" aria-label="Основно меню">
             <button type="button" class="site-tab" aria-expanded="false" aria-controls="panel-products">Софтуерни решения <span class="caret" aria-hidden="true"></span></button>
             <button type="button" class="site-tab" aria-expanded="false" aria-controls="panel-services">Услуги <span class="caret" aria-hidden="true"></span></button>
-            <button type="button" class="site-tab" aria-expanded="false" aria-controls="panel-help">Помощ <span class="caret" aria-hidden="true"></span></button>
+            <button type="button" class="site-tab is-active" aria-expanded="false" aria-controls="panel-help">Помощ <span class="caret" aria-hidden="true"></span></button>
             <a class="site-tab" href="{{ site_url }}contacts">Контакти</a>
         </nav>
         <div class="site-theme">{% include "theme-switcher.html" %}</div>
-        <a class="site-cta" href="{{ manual_pdf_url }}" download>Ръководство Dreem ERP (PDF)</a>
+        <a class="site-cta" href="{{ manual_pdf_url }}" title="Изтегляне на ръководство" data-bs-toggle="tooltip" data-bs-placement="bottom" download>Dreem ERP (PDF)</a>
         <button type="button" class="burger" aria-label="Меню" aria-expanded="false" aria-controls="mobile"><span></span><span></span><span></span></button>
     </div>
     <!-- desktop panels -->
@@ -152,7 +152,7 @@
     </div>
     <div class="panel" id="panel-help" hidden>
         <div class="panel-in menu-grid3">
-            <a class="box" href="{{ pathto(master_doc) }}"><b>Документация</b><span>Ръководства и статии</span></a>
+            <a class="box" href="{{ pathto(master_doc) }}" aria-current="page"><b>Документация</b><span>Ръководства и статии</span></a>
             <a class="box" href="{{ site_url }}faq"><b>Често задавани въпроси</b><span>Бързи отговори на най-честите въпроси</span></a>
             <a class="box" href="https://www.unicontsoft.com/forum" target="_blank" rel="noopener"><b>Форум</b><span>Въпроси и отговори от потребители на Dreem</span></a>
         </div>
@@ -301,7 +301,7 @@
         <details class="acc slide">
             <summary>Помощ</summary>
             <div class="acc-body">
-                <a class="mitem" href="{{ pathto(master_doc) }}">Документация</a>
+                <a class="mitem" href="{{ pathto(master_doc) }}" aria-current="page">Документация</a>
                 <a class="mitem" href="{{ site_url }}faq">Често задавани въпроси</a>
                 <a class="mitem" href="https://www.unicontsoft.com/forum" target="_blank" rel="noopener">Форум</a>
             </div>
