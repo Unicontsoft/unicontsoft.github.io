@@ -1,4 +1,4 @@
-{#- Home page: search, guides, first steps, news and blog, help -#} {%- macro guide(icon, name, desc, main, links) %}
+{#- Home page: search, guides, first steps, news and blog, help; for Dreem (internal/dreem, in its start screen) news and blog first, no search or first steps -#} {%- macro guide(icon, name, desc, main, links) %}
 <div class="hm-card">
     <div class="hm-card-h">
         <span class="hm-ico"><i class="fa-solid {{ icon }}"></i></span>
@@ -24,23 +24,7 @@
     {%- endfor %}
 </ul>
 {%- endmacro %}
-<div class="hm">
-    <section class="hm-hero">
-        <h1>{{ title }}</h1>
-        <p>Как можем да помогнем?</p>
-        <form class="hm-search" action="{{ pathto('search') }}" method="get" role="search">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <input
-                type="search"
-                name="q"
-                placeholder="Търсене…"
-                aria-label="Търсене"
-                autocomplete="off"
-            />
-            <kbd>Ctrl K</kbd>
-        </form>
-    </section>
-
+{%- macro guides() %}
     <h2 class="hm-t">Ръководства</h2>
     <div class="hm-guides">
         {{ guide("fa-building", "Dreem ERP", "Настройки, документи, справки и добри практики", "guide/erp/001-ref/000-index", [
@@ -67,8 +51,9 @@
             ("Възстановяване", "guide/prs/003-backup-restore"),
             ("Актуализиране", "guide/prs/004-build-update")]) }}
     </div>
-
-    <div class="hm-row">
+{%- endmacro %} {%- macro news(start=true) %}
+    <div class="hm-row{% if not start %} hm-row-2{% endif %}">
+        {%- if start %}
         <a class="hm-card hm-start" href="{{ pathto('start/000-index') }}">
             <div class="hm-card-h">
                 <span class="hm-ico"><i class="fa-solid fa-rocket"></i></span>
@@ -77,6 +62,7 @@
             <p class="hm-d">Нов сте в Dreem? Започнете оттук: настройки, импорт на данни и първите документи.</p>
             <span class="hm-btn">Започнете тук</span>
         </a>
+        {%- endif %}
         <div class="hm-card">
             <div class="hm-card-h">
                 <span class="hm-ico"><i class="fa-solid fa-bullhorn"></i></span>
@@ -98,6 +84,33 @@
             ></a>
         </div>
     </div>
-
+{%- endmacro %}
+{%- if pagename == "internal/dreem" %}
+<div class="hm hm-dreem">
+    {{ news(false) }}
+    {{ guides() }}
     {% include "help.html" %}
 </div>
+{%- else %}
+<div class="hm">
+    <section class="hm-hero">
+        <h1>{{ title }}</h1>
+        <p>Как можем да помогнем?</p>
+        <form class="hm-search" action="{{ pathto('search') }}" method="get" role="search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input
+                type="search"
+                name="q"
+                placeholder="Търсене…"
+                aria-label="Търсене"
+                autocomplete="off"
+            />
+            <kbd>Ctrl K</kbd>
+        </form>
+    </section>
+
+    {{ guides() }}
+    {{ news() }}
+    {% include "help.html" %}
+</div>
+{%- endif %}

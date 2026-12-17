@@ -159,7 +159,7 @@ def _latest(app, folder, count):
     return items
 
 def _home_context(app, pagename, templatename, context, doctree):
-    if pagename == "index":
+    if pagename in ("index", "internal/dreem"):
         context["home_news"] = _latest(app, "news", 3)
         context["home_blog"] = _latest(app, "blog", 3)
 

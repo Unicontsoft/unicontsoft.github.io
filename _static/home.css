@@ -43,6 +43,8 @@
 
 /* First steps, news and blog */
 .hm-row { display: grid; grid-template-columns: 1.05fr 1fr 1fr; gap: 1rem; margin-bottom: 2.5rem; }
+.hm-row-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }   /* Dreem copy: news and blog only, in the hero's light gradient */
+.hm-row-2 .hm-card { background: radial-gradient(500px 160px at 100% 0%, rgba(63, 179, 200, 0.16), transparent 70%), linear-gradient(180deg, #F2F6FC 0%, #FFFFFF 100%); }
 .hm-start { color: #FFFFFF; background: var(--hm-grad); border: 0; position: relative; overflow: hidden; }
 .hm-start, .hm-start:hover { text-decoration: none; }
 .hm-start::after { content: ""; position: absolute; right: -40px; bottom: -40px; width: 160px; height: 160px; border-radius: 50%; background: rgba(255, 255, 255, 0.12); }
@@ -61,6 +63,7 @@
 /* Dark mode */
 html[data-theme="dark"] .hm-hero { background: radial-gradient(1200px 300px at 100% 0%, rgba(63, 179, 200, 0.14), transparent 60%), linear-gradient(180deg, #172033 0%, var(--pst-color-background) 100%); }
 html[data-theme="dark"] .hm-search, html[data-theme="dark"] .hm-card:not(.hm-start) { background: var(--pst-color-background); border-color: var(--hm-line); }
+html[data-theme="dark"] .hm-row-2 .hm-card { background: radial-gradient(500px 160px at 100% 0%, rgba(63, 179, 200, 0.14), transparent 70%), linear-gradient(180deg, #172033 0%, var(--pst-color-background) 100%); }
 html[data-theme="dark"] .hm-start .hm-btn { background: #FFFFFF; color: #1F4E9A; }
 html[data-theme="dark"] .hm-links .hm-chip:hover { background: #22304A; color: #B5CEF5; }
 html[data-theme="dark"] .hm-search kbd { background: var(--hm-tint); border-color: var(--hm-line); }
