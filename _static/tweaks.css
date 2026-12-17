@@ -120,6 +120,8 @@ li.toc-entry:not(:has(li a.active)) > a.nav-link.active:hover { background-color
 /* light grey-blue around, the article white */
 .bd-container { background: #F6F8FB; }
 .bd-article-container { background: #FFFFFF; border-left: 1px solid #E4E8F0; border-right: 1px solid #E4E8F0; }
+.bd-container .bd-main { flex-grow: 1; }   /* short pages too */
+.bd-main .bd-content .bd-article-container { max-width: none; }   /* always as wide as the header, up to the PDF button */
 .bd-sidebar-primary { background: transparent; border-right: 0; padding: 1.25rem 1rem 1rem 1.25rem; }
 @media (max-width: 959.98px) {   /* phones: the menu slides over the page, so it needs its own background */
     .bd-sidebar-primary { background: #F6F8FB; }
