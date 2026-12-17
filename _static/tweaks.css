@@ -4,6 +4,13 @@
     position:fixed;
 }
 
+/* Fonts: the site's Raleway (from site/fonts) for all text; code stays monospace */
+html:root {
+    --pst-font-family-base: "Raleway", "Roboto", sans-serif;
+    --pst-font-family-heading: "Raleway", "Roboto", sans-serif;
+}
+body { font-variant-numeric: lining-nums; }   /* Raleway's default digits go below the line */
+
 /* Links: the site's colors (light mode only) */
 html[data-theme="light"] {
     --pst-color-link: #1F4E9A;
@@ -176,6 +183,8 @@ nav.bd-links li > a:hover { background: #EAF0F8; }
 .crumbs a:hover { color: #1F4E9A; }
 .crumbs .here { color: #13305F; font-weight: 600; }
 .crumbs :is(i, svg) { font-size: 9px; flex-shrink: 0; }
+.crumbs .home { display: inline-flex; padding: 2px; color: #5A6477; }
+.crumbs .home :is(i, svg) { font-size: 12px; }
 /* a long page title ends in "…" and never runs under the buttons on the right */
 .bd-header-article .header-article-items__start { flex: 1 1 auto; min-width: 0; }
 .bd-header-article .header-article-items__end { flex-shrink: 0; }
@@ -184,7 +193,7 @@ nav.bd-links li > a:hover { background: #EAF0F8; }
 .crumbs > .here { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 600px) {   /* phones: only the page, smaller */
     .crumbs { font-size: 12px; }
-    .crumbs > span:not(.here), .crumbs > :is(i, svg) { display: none; }
+    .crumbs > span:not(.here), .crumbs > :is(i, svg):not(.home-sep) { display: none; }   /* phones: home › page */
 }
 .bd-header-article { border-bottom: 1px solid #EEF1F6; }
 

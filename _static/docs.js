@@ -130,12 +130,19 @@ document.addEventListener("DOMContentLoaded", function () {
         p.insertBefore(box, p.firstChild);
     });
 
-    // bar over the page: group › page
+    // bar over the page: home › group › page
     var start = document.querySelector(".bd-header-article .header-article-items__start");
     var cur = document.querySelector("nav.bd-links a.current[href='#']");
     var top = cur && cur.closest("li.toctree-l1");
     if (start && top) {
         var crumbs = el("div", "crumbs header-article-item");
+        var opts = document.getElementById("documentation_options");
+        var home = el("a", "home");
+        home.href = (opts ? opts.getAttribute("data-url_root") || "" : "") + "index.html";
+        home.title = "Начало на документацията";
+        home.setAttribute("aria-label", home.title);
+        home.appendChild(icon("fa-house"));
+        crumbs.append(home, el("i", "fa-solid fa-chevron-right home-sep"));
         var cap = top.parentElement.previousElementSibling;   // the group title of this page
         if (cap && cap.matches("p.caption")) crumbs.append(el("span", "", cap.textContent.trim()), icon("fa-chevron-right"));
         var here = el("span", "here", cur.textContent.trim());
