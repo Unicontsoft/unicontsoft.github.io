@@ -217,9 +217,6 @@ html[data-theme="dark"] .bd-sidebar-secondary .onthispage { color: var(--pst-col
     background: #E6EEFA; color: #1F4E9A; font-family: "Raleway", sans-serif; font-size: 13px; font-weight: 700; }
 .bd-article h1 { margin-top: 0; letter-spacing: -0.01em; }
 
-/* 2. Lead: the first paragraph a little bigger */
-.bd-article h1 + p { font-size: 1.15rem; color: #5A6477; line-height: 1.6; }
-
 /* 3. Notes: an info card with an icon, no grey bar */
 .bd-article blockquote {
     position: relative; margin: 1.5rem 0; padding: 1rem 1.25rem 1rem 3.5rem;
@@ -260,7 +257,6 @@ html[data-theme="dark"] .bd-sidebar-secondary .onthispage { color: var(--pst-col
 
 /* Dark mode */
 html[data-theme="dark"] .page-kicker, html[data-theme="dark"] .ui-path strong { background: #1B2B45; color: #8FB4F0; }
-html[data-theme="dark"] .bd-article h1 + p { color: #A9B4C6; }
 html[data-theme="dark"] .bd-article blockquote { background: #16233A; border-color: #24385A; color: #D5DCE8; }
 html[data-theme="dark"] .bd-article blockquote::before { color: #8FB4F0; }
 html[data-theme="dark"] .bd-article img.align-center { background: #1E2533; border-color: #2C3546; box-shadow: none; }
