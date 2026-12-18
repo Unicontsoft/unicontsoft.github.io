@@ -19,7 +19,7 @@
 
 ![](916-line-item-split2.png){ class=align-center }
 
-Потвърдете промяната с [**Enter**].  
+Потвърдете промяната с {kbd}`Enter`.  
 Системата преизчислява количеството на първоначалния ред.  
 
 ![](916-line-item-split3.png){ class=align-center }
