@@ -144,7 +144,7 @@ def _list_hidden_files(app, docname, source):
 
 # Home page: the latest news and blog posts, from their dated file names
 
-def _latest(app, folder, count):
+def _latest(app, pagename, folder, count):
     import datetime, re
     items = []
     for doc in sorted(app.env.found_docs, reverse=True):
@@ -152,7 +152,7 @@ def _latest(app, folder, count):
         if not m or doc.startswith(HIDDEN_DIRS):
             continue
         day = datetime.date(*map(int, m.groups()))
-        items.append({"url": app.builder.get_relative_uri("index", doc), "title": app.env.titles[doc].astext().strip(),
+        items.append({"url": app.builder.get_relative_uri(pagename, doc), "title": app.env.titles[doc].astext().strip(),
                       "date": day.strftime("%d.%m.%Y"), "new": not items and (datetime.date.today() - day).days <= 7})   # only the newest one, up to 7 days old
         if len(items) == count:
             break
@@ -160,8 +160,8 @@ def _latest(app, folder, count):
 
 def _home_context(app, pagename, templatename, context, doctree):
     if pagename in ("index", "internal/dreem"):
-        context["home_news"] = _latest(app, "news", 3)
-        context["home_blog"] = _latest(app, "blog", 3)
+        context["home_news"] = _latest(app, pagename, "news", 3)
+        context["home_blog"] = _latest(app, pagename, "blog", 3)
 
 def setup(app):
     app.connect('html-page-context', _home_context)
