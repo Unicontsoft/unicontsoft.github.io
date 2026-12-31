@@ -19,7 +19,7 @@ blog/000-index.md
 
 ```{toctree}
 :hidden:
-:caption: Ръководство за Dreem ERP
+:caption: Dreem ERP Ръководство 
 
 guide/erp/001-ref/000-index.md
 guide/erp/002-docs/000-index.md
@@ -30,7 +30,7 @@ guide/erp/005-how-to/000-index.md
 
 ```{toctree}
 :hidden:
-:caption: Ръководство за Dreem POS
+:caption: Dreem POS Ръководство 
 
 guide/pos/001-pos-ref/000-index.md
 guide/pos/002-pos-docs/000-index.md
@@ -39,7 +39,7 @@ guide/pos/003-pos-rep/000-index.md
 
 ```{toctree}
 :hidden:
-:caption: Ръководство за Dreem Mobile
+:caption: Dreem Mobile Ръководство
 
 guide/mob/001-mob-ref/000-index.md
 guide/mob/002-mob-docs/000-index.md
@@ -48,7 +48,7 @@ guide/mob/003-mob-rep/000-index.md
 
 ```{toctree}
 :hidden:
-:caption: Ръководство за Dreem Personal
+:caption: Dreem Personal Ръководство
 
 guide/prs/000-index.md
 ```
